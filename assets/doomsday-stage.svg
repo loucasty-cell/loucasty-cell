@@ -1,337 +1,376 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 210" width="840" height="210" role="img" aria-label="Marvel Doomsday animated pixel character stage">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 276" width="840" height="276" role="img" aria-labelledby="stage-title stage-desc">
+  <title id="stage-title">Doomsday · Sector 616</title>
+  <desc id="stage-desc">Nine pixel-art Marvel characters gather on a rooftop. Doctor Doom floats in front of a green portal while Spider-Man swings, Iron Man fires his thrusters, Thor calls lightning and Hulk stomps.</desc>
   <defs>
-    <pattern id="cacao-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#2A231F" />
-    </pattern>
-    <radialGradient id="doom-aura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#4B7A57" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#14110F" stop-opacity="0" />
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#14171c" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <radialGradient id="portal-glow">
+      <stop stop-color="#9cfc88" stop-opacity=".29" />
+      <stop offset=".56" stop-color="#6ce28d" stop-opacity=".14" />
+      <stop offset="1" stop-color="#6ce28d" stop-opacity="0" />
     </radialGradient>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 3h4v1H0z" fill="#080d0c" opacity=".13" />
+    </pattern>
+    <clipPath id="screen">
+      <rect x="9" y="9" width="822" height="258" rx="10" />
+    </clipPath>
     <style>
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
       .pixel { shape-rendering: crispEdges; }
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      @media (prefers-reduced-motion: no-preference) {
+        .spidey-swing { animation: swing 3.6s ease-in-out infinite; }
+        .iron-hover { animation: flight 4.8s steps(15, end) infinite; }
+        .iron-flame { transform-origin: 0 30px; animation: thrust .55s steps(3, end) infinite; }
+        .strange-float { animation: hover 3.6s steps(5, end) -.9s infinite; }
+        .strange-ring { animation: orbit 4s steps(24, end) infinite; }
+        .doom-float { animation: hover 3s steps(5, end) -.4s infinite; }
+        .doom-cape { transform-origin: 0 13px; animation: cape 3s steps(4, end) infinite; }
+        .doom-magic { animation: charge 3s steps(6, end) infinite; }
+        .doom-eyes { animation: blink 5s steps(1, end) -1s infinite; }
+        .portal-dashes { stroke-dasharray: 16 10 4 10; animation: portal-flow 4s steps(20, end) infinite; }
+        .portal-embers { animation: rise 4s steps(12, end) infinite; }
+        .portal-embers.late { animation-delay: -2s; }
+        .thor-hover { animation: hover 3.8s steps(6, end) -1.8s infinite; }
+        .thor-zap { animation: bolt 5.8s steps(1, end) -2s infinite; }
+        .loki-phase { animation: phase 5s steps(1, end) infinite; }
+        .loki-spark { animation: mischief 5s steps(1, end) infinite; }
+        .cap-patrol { animation: patrol 6s steps(14, end) infinite; }
+        .panther-prowl { animation: prowl 4.2s steps(10, end) infinite; }
+        .hulk-stomp { animation: stomp 4s steps(7, end) -1s infinite; }
+        .hulk-dust { animation: dust 4s steps(8, end) -1s infinite; }
+      }
 
-      /* Character Motion Loops */
-      .spidey-swing { animation: pendulum 2.9s ease-in-out infinite; }
-      .iron-hover { animation: iron-flight 3.8s ease-in-out infinite; }
-      .iron-flame { animation: flicker 0.35s steps(2, end) infinite; }
-      .strange-float { animation: levitate 3.4s ease-in-out infinite; }
-      .strange-ring { animation: spin-rune 5s linear infinite; }
-      .doom-float { animation: levitate-slow 4.2s ease-in-out infinite; }
-      .doom-magic { animation: pulse-magic 1.8s ease-in-out infinite; }
-      .thor-hover { animation: levitate 3.1s ease-in-out 0.6s infinite; }
-      .thor-zap { animation: lightning 3.6s steps(1, end) infinite; }
-      .loki-phase { animation: trickster 4.4s ease-in-out infinite; }
-      .cap-patrol { animation: patrol-cap 5.4s ease-in-out infinite; }
-      .panther-prowl { animation: prowl 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
-      .hulk-stomp { animation: stomp 3.0s ease-in-out infinite; }
-      .hulk-dust { animation: dust-burst 3.0s ease-out infinite; }
-
-      @keyframes pendulum {
-        0%, 100% { transform: rotate(-24deg); }
-        50% { transform: rotate(24deg); }
+      @keyframes swing {
+        0%, 100% { transform: rotate(-28deg); }
+        50% { transform: rotate(30deg); }
       }
-      @keyframes iron-flight {
-        0%, 100% { transform: translate(-16px, 4px); }
-        50% { transform: translate(16px, -8px); }
+      @keyframes flight {
+        0%, 100% { transform: translate(-13px, 3px) rotate(-6deg); }
+        44% { transform: translate(18px, -12px) rotate(7deg); }
+        60% { transform: translate(18px, -8px) rotate(0deg); }
       }
-      @keyframes flicker {
-        0%, 100% { opacity: 1; transform: scaleY(1); }
-        50% { opacity: 0.45; transform: scaleY(0.65); }
+      @keyframes thrust {
+        0%, 100% { transform: scaleY(.7); opacity: .78; }
+        55% { transform: scaleY(1.4); opacity: 1; }
       }
-      @keyframes levitate {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-8px); }
+      @keyframes hover { 50% { transform: translateY(-6px); } }
+      @keyframes orbit { to { transform: rotate(360deg); } }
+      @keyframes cape { 50% { transform: skewX(-8deg) scaleX(1.07); } }
+      @keyframes charge { 50% { opacity: .46; } }
+      @keyframes blink { 93%, 96% { opacity: 0; } }
+      @keyframes portal-flow { to { stroke-dashoffset: -40; } }
+      @keyframes rise {
+        0% { opacity: 0; transform: translateY(16px); }
+        30%, 60% { opacity: .85; }
+        100% { opacity: 0; transform: translateY(-22px); }
       }
-      @keyframes levitate-slow {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-6px); }
+      @keyframes bolt {
+        0%, 100% { opacity: 0; }
+        68% { opacity: .86; }
+        76% { opacity: 0; }
       }
-      @keyframes spin-rune {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
+      @keyframes phase {
+        0%, 96%, 100% { transform: translateX(0); }
+        39%, 91% { opacity: .3; }
+        44%, 89% { transform: translateX(19px); opacity: 1; }
       }
-      @keyframes pulse-magic {
-        0%, 100% { opacity: 0.45; }
-        50% { opacity: 1; }
+      @keyframes mischief {
+        0%, 100% { opacity: 0; }
+        39%, 91% { opacity: .95; }
+        44%, 96% { opacity: 0; }
       }
-      @keyframes lightning {
-        0%, 72%, 100% { opacity: 0; }
-        74%, 78% { opacity: 1; }
-        80% { opacity: 0.25; }
-        83%, 86% { opacity: 0.95; }
-      }
-      @keyframes trickster {
-        0%, 38%, 100% { opacity: 1; transform: translate(0px, 0px); }
-        46% { opacity: 0.15; transform: translate(-14px, -4px); }
-        54% { opacity: 0.95; transform: translate(16px, -6px); }
-        82% { opacity: 0.95; transform: translate(16px, 0px); }
-        90% { opacity: 0.15; transform: translate(4px, -2px); }
-      }
-      @keyframes patrol-cap {
-        0%, 100% { transform: translate(-42px, 0px); }
-        25% { transform: translate(0px, -2px); }
-        50% { transform: translate(48px, 0px); }
-        75% { transform: translate(0px, -2px); }
+      @keyframes patrol {
+        0%, 100% { transform: translateX(-17px); }
+        23%, 73% { transform: translate(1px, -2px); }
+        50% { transform: translateX(27px); }
       }
       @keyframes prowl {
-        0%, 100% { transform: translate(-40px, 0px); }
-        45% { transform: translate(38px, -4px); }
-        55% { transform: translate(42px, 0px); }
+        0%, 100% { transform: translateX(-12px); }
+        29% { transform: translateX(-5px) scaleY(.88); }
+        48% { transform: translate(21px, -11px); }
+        66% { transform: translateX(25px); }
       }
       @keyframes stomp {
-        0%, 60%, 100% { transform: translateY(0px); }
-        70% { transform: translateY(2px); }
-        82% { transform: translateY(-16px); }
-        92% { transform: translateY(0px); }
+        0%, 50%, 100% { transform: translateY(0); }
+        62% { transform: scaleY(.92); }
+        77% { transform: translateY(-15px); }
+        89% { transform: translateY(0); }
+        94% { transform: scaleY(.91); }
       }
-      @keyframes dust-burst {
-        0%, 89%, 100% { opacity: 0; transform: scaleX(0.6); }
-        93% { opacity: 0.9; transform: scaleX(1.15); }
-        98% { opacity: 0; transform: scaleX(1.45); }
+      @keyframes dust {
+        0%, 87%, 100% { opacity: 0; transform: scaleX(.8); }
+        90% { opacity: .9; }
+        99% { opacity: 0; transform: scaleX(1.7) translateY(-4px); }
       }
-
-      @media (prefers-reduced-motion: reduce) {
-        .spidey-swing, .iron-hover, .iron-flame, .strange-float, .strange-ring,
-        .doom-float, .doom-magic, .thor-hover, .thor-zap, .loki-phase,
-        .cap-patrol, .panther-prowl, .hulk-stomp, .hulk-dust {
-          animation: none;
-        }
-      }
+      .thor-zap, .hulk-dust, .loki-spark { opacity: 0; }
     </style>
   </defs>
 
-  <!-- Background Stage Frame -->
-  <rect x="2" y="2" width="836" height="206" rx="16" fill="#14110F" stroke="#3A332E" stroke-width="2" />
-  <rect x="10" y="10" width="820" height="190" rx="12" fill="url(#cacao-dots)" />
+  <rect x="1" y="1" width="838" height="274" rx="16" fill="#101314" stroke="#414d44" stroke-width="2" />
+  <g clip-path="url(#screen)">
+    <rect x="9" y="9" width="822" height="258" fill="url(#sky)" />
 
-  <!-- Top Sector Terminal Bar -->
-  <text x="28" y="28" fill="#7E7268" font-size="10.5" font-weight="600" letter-spacing="1" class="mono">DOOMSDAY // SECTOR 616 PIXEL STAGE</text>
-  <circle cx="718" cy="24.5" r="3" fill="#72B07D" class="doom-magic" />
-  <text x="812" y="28" text-anchor="end" fill="#A6998E" font-size="10.5" font-weight="600" letter-spacing="0.6" class="mono">9 ENTITIES LIVE</text>
-  <line x1="24" y1="36" x2="816" y2="36" stroke="#26201C" stroke-width="1" />
+    <!-- Far skyline and light from the portal -->
+    <g id="rooftop-and-skyline" class="pixel">
+      <path fill="#182023" d="M9 217v-56h34v-19h37v25h35v-31h25v-13h28v33h34v19h39v-31h32v-16h42v40h34v-22h36v24h54v-22h51v24h33v-31h34v-18h34v43h36v-14h23v-23h36v38h34v-22h41v-18h13v18h22v72z" />
+      <path fill="#131a1d" d="M9 226v-33h35v-10h42v15h36v-27h31v24h46v-11h38v18h28v-21h25v-14h28v43h35v-25h37v21h63v-17h39v20h28v-12h47v-20h39v27h37v-10h27v-16h47v24h36v-33h38v18h52v39z" />
+      <path fill="#65724b" opacity=".55" d="M49 188h5v3h-5zM72 188h5v3h-5zM129 179h4v4h-4zM286 188h4v3h-4zM310 176h4v3h-4zM574 186h5v3h-5zM604 186h4v3h-4zM684 192h4v3h-4zM763 178h5v4h-5zM776 178h5v4h-5z" />
+      <path fill="#a99572" opacity=".58" d="M42 111h3v3h-3zM160 86h3v3h-3zM286 90h2v2h-2zM618 97h3v3h-3zM714 86h2v2h-2zM796 114h3v3h-3z" />
+      <path fill="#768b79" opacity=".65" d="M74 131h2v2h-2zM191 106h2v2h-2zM264 111h2v2h-2zM656 107h2v2h-2zM776 92h2v2h-2z" />
 
-  <!-- Scenery Architecture -->
-  <g class="pixel" fill="#1B1613">
-    <rect x="34" y="138" width="46" height="40" />
-    <rect x="92" y="152" width="34" height="26" />
-    <rect x="366" y="128" width="108" height="50" />
-    <rect x="384" y="114" width="72" height="14" />
-    <rect x="742" y="142" width="58" height="36" />
-  </g>
-  <line x1="24" y1="178" x2="816" y2="178" stroke="#3A332E" stroke-width="2" />
-  <line x1="24" y1="182" x2="816" y2="182" stroke="#1F1A17" stroke-width="3" />
-
-  <!-- Dr. Doom Ambient Aura -->
-  <circle cx="420" cy="84" r="64" fill="url(#doom-aura)" class="doom-magic" />
-
-  <!-- 1. SPIDER-MAN -->
-  <g transform="translate(108, 36)">
-    <g class="spidey-swing pixel">
-      <rect x="-1" y="0" width="2" height="54" fill="#D8CFC4" opacity="0.75" />
-      <rect x="-3" y="50" width="6" height="4" fill="#A83E3B" />
-      <rect x="-6" y="54" width="12" height="9" fill="#A83E3B" />
-      <rect x="-5" y="57" width="4" height="3" fill="#EDE4DA" />
-      <rect x="1" y="57" width="4" height="3" fill="#EDE4DA" />
-      <rect x="-6" y="63" width="12" height="9" fill="#3A506B" />
-      <rect x="-3" y="63" width="6" height="9" fill="#A83E3B" />
-      <rect x="-1" y="66" width="2" height="2" fill="#14110F" />
-      <rect x="-9" y="72" width="6" height="6" fill="#3A506B" />
-      <rect x="-12" y="75" width="6" height="6" fill="#A83E3B" />
-      <rect x="3" y="72" width="6" height="6" fill="#3A506B" />
-      <rect x="6" y="75" width="6" height="6" fill="#A83E3B" />
+      <!-- Rooftop and the raised platform under Doom -->
+      <path d="M9 222h822v45H9z" fill="#1c2422" />
+      <path d="M9 222h822v4H9z" fill="#70806a" />
+      <path d="M9 227h822v3H9z" fill="#272f29" />
+      <path d="M9 245h822M102 229l-69 38m183-38-44 38m157-38-21 38m112-38v38m91-38 21 38m92-38 44 38m70-38 69 38" stroke="#36433a" fill="none" />
+      <path d="M351 231h138v5H351zM363 225h114v6H363zM376 217h88v8h-88z" fill="#434c40" />
+      <path d="M376 217h88v2h-88zM339 240h162v2H339z" fill="#819778" opacity=".75" />
     </g>
-  </g>
 
-  <!-- 2. IRON MAN -->
-  <g transform="translate(220, 62)">
-    <g class="iron-hover pixel">
-      <rect x="-6" y="0" width="12" height="9" fill="#9E3B33" />
-      <rect x="-4" y="2" width="8" height="6" fill="#C89B54" />
-      <rect x="-3" y="4" width="2" height="2" fill="#D8ECEE" />
-      <rect x="1" y="4" width="2" height="2" fill="#D8ECEE" />
-      <rect x="-9" y="9" width="18" height="12" fill="#9E3B33" />
-      <rect x="-12" y="9" width="3" height="8" fill="#C89B54" />
-      <rect x="9" y="9" width="3" height="8" fill="#C89B54" />
-      <rect x="-2" y="12" width="4" height="4" fill="#D8ECEE" />
-      <rect x="-6" y="21" width="5" height="4" fill="#C89B54" />
-      <rect x="1" y="21" width="5" height="4" fill="#C89B54" />
-      <rect x="-6" y="25" width="5" height="5" fill="#9E3B33" />
-      <rect x="1" y="25" width="5" height="5" fill="#9E3B33" />
-      <g class="iron-flame">
-        <rect x="-5" y="30" width="3" height="5" fill="#C88A55" />
-        <rect x="2" y="30" width="3" height="5" fill="#C88A55" />
-        <rect x="-4" y="35" width="2" height="3" fill="#EDE4DA" />
-        <rect x="2" y="35" width="2" height="3" fill="#EDE4DA" />
+    <ellipse cx="420" cy="154" rx="154" ry="114" fill="url(#portal-glow)" class="doom-magic" />
+    <g id="portal" class="pixel" fill="none" stroke-linejoin="miter">
+      <path d="M393 88H447V96H464V108H478V127H487V185H478V201H462V211H378V201H362V185H353V127H362V108H376V96H393Z" fill="#21362e" stroke="#47744e" stroke-width="2" />
+      <path d="M395 94H445V102H462V114H474V130H482V182H474V198H459V207H381V198H366V182H358V130H366V114H378V102H395Z" stroke="#98e78b" stroke-width="3" class="portal-dashes" />
+      <path d="M405 105H435V113H453V126H467V144H472V174H464M376 174H368V144H373V126H387V113H405" stroke="#a8ed8e" opacity=".3" stroke-width="2" />
+      <g fill="#b1f5a3" class="portal-embers">
+        <path d="M342 158h4v4h-4zM368 113h4v4h-4zM391 185h3v3h-3zM470 152h3v3h-3zM494 122h5v5h-5zM510 179h3v3h-3z" />
+      </g>
+      <g fill="#70c690" class="portal-embers late">
+        <path d="M331 142h4v4h-4zM350 177h4v4h-4zM378 106h4v4h-4zM465 195h4v4h-4zM490 169h5v5h-5zM503 142h4v4h-4z" />
       </g>
     </g>
-  </g>
 
-  <!-- 3. DR. STRANGE -->
-  <g transform="translate(310, 86)">
-    <g class="strange-float pixel">
-      <rect x="-11" y="3" width="22" height="24" fill="#7A2A26" />
-      <rect x="-12" y="2" width="5" height="8" fill="#913530" />
-      <rect x="7" y="2" width="5" height="8" fill="#913530" />
-      <rect x="-6" y="0" width="12" height="3" fill="#26211E" />
-      <rect x="-4" y="3" width="8" height="6" fill="#D4A789" />
-      <rect x="-6" y="3" width="2" height="3" fill="#B8ABA0" />
-      <rect x="4" y="3" width="2" height="3" fill="#B8ABA0" />
-      <rect x="-6" y="9" width="12" height="17" fill="#34495E" />
-      <rect x="-2" y="11" width="4" height="3" fill="#C89B54" />
-      <rect x="-1" y="12" width="2" height="1" fill="#72B07D" />
-      <rect x="-5" y="26" width="4" height="5" fill="#1F1A17" />
-      <rect x="1" y="26" width="4" height="5" fill="#1F1A17" />
-      <g transform="translate(22, 14)">
-        <g class="strange-ring">
-          <rect x="-7" y="-7" width="14" height="14" fill="none" stroke="#C88A55" stroke-width="2" />
-          <rect x="-5" y="-5" width="10" height="10" fill="none" stroke="#EDE4DA" stroke-width="1" transform="rotate(45)" />
+    <!-- Shadows, anchored to the rooftop while characters move -->
+    <g id="ground-shadows" fill="#0a100e" opacity=".72">
+      <ellipse cx="152" cy="222" rx="32" ry="5" />
+      <ellipse cx="302" cy="222" rx="23" ry="3" />
+      <ellipse cx="566" cy="222" rx="21" ry="3" />
+      <ellipse cx="420" cy="217" rx="41" ry="5" />
+      <ellipse cx="514" cy="222" rx="28" ry="5" />
+      <ellipse cx="656" cy="222" rx="31" ry="5" />
+      <ellipse cx="731" cy="222" rx="25" ry="4" />
+    </g>
+
+    <!-- 1. SPIDER-MAN -->
+    <g id="spider-man" transform="translate(110 62) scale(1.45)">
+      <g class="spidey-swing pixel">
+        <rect x="-1" y="0" width="2" height="54" fill="#e7dace" opacity=".87" />
+        <rect x="-3" y="50" width="6" height="4" fill="#df6058" />
+        <rect x="-6" y="54" width="12" height="9" fill="#df6058" />
+        <rect x="-5" y="57" width="4" height="3" fill="#EDE4DA" />
+        <rect x="1" y="57" width="4" height="3" fill="#EDE4DA" />
+        <rect x="-6" y="63" width="12" height="9" fill="#6487b1" />
+        <rect x="-3" y="63" width="6" height="9" fill="#df6058" />
+        <rect x="-1" y="66" width="2" height="2" fill="#14110F" />
+        <rect x="-9" y="72" width="6" height="6" fill="#6487b1" />
+        <rect x="-12" y="75" width="6" height="6" fill="#df6058" />
+        <rect x="3" y="72" width="6" height="6" fill="#6487b1" />
+        <rect x="6" y="75" width="6" height="6" fill="#df6058" />
+      </g>
+    </g>
+
+    <!-- 2. IRON MAN -->
+    <g id="iron-man" transform="translate(219 108) scale(1.52)">
+      <g class="iron-hover pixel">
+        <rect x="-6" y="0" width="12" height="9" fill="#c64f47" />
+        <rect x="-4" y="2" width="8" height="6" fill="#dfb465" />
+        <rect x="-3" y="4" width="2" height="2" fill="#D8ECEE" />
+        <rect x="1" y="4" width="2" height="2" fill="#D8ECEE" />
+        <rect x="-9" y="9" width="18" height="12" fill="#c64f47" />
+        <rect x="-12" y="9" width="3" height="8" fill="#dfb465" />
+        <rect x="9" y="9" width="3" height="8" fill="#dfb465" />
+        <rect x="-2" y="12" width="4" height="4" fill="#D8ECEE" />
+        <rect x="-6" y="21" width="5" height="4" fill="#dfb465" />
+        <rect x="1" y="21" width="5" height="4" fill="#dfb465" />
+        <rect x="-6" y="25" width="5" height="5" fill="#c64f47" />
+        <rect x="1" y="25" width="5" height="5" fill="#c64f47" />
+        <g class="iron-flame">
+          <rect x="-5" y="30" width="3" height="5" fill="#C88A55" />
+          <rect x="2" y="30" width="3" height="5" fill="#C88A55" />
+          <rect x="-4" y="35" width="2" height="3" fill="#EDE4DA" />
+          <rect x="2" y="35" width="2" height="3" fill="#EDE4DA" />
         </g>
       </g>
     </g>
-  </g>
 
-  <!-- 4. DR. DOOM -->
-  <g transform="translate(420, 62)">
-    <g class="doom-float pixel">
-      <rect x="-15" y="12" width="30" height="22" fill="#32523B" />
-      <rect x="-9" y="0" width="18" height="3" fill="#4B7A57" />
-      <rect x="-12" y="3" width="3" height="9" fill="#4B7A57" />
-      <rect x="9" y="3" width="3" height="9" fill="#4B7A57" />
-      <rect x="-6" y="3" width="12" height="9" fill="#9EA3A8" />
-      <rect x="-4" y="6" width="3" height="2" fill="#14110F" />
-      <rect x="1" y="6" width="3" height="2" fill="#14110F" />
-      <rect x="-3" y="6" width="1" height="1" fill="#72B07D" />
-      <rect x="2" y="6" width="1" height="1" fill="#72B07D" />
-      <rect x="-9" y="12" width="18" height="15" fill="#4B7A57" />
-      <rect x="-6" y="12" width="12" height="9" fill="#858B91" />
-      <rect x="-9" y="12" width="3" height="3" fill="#C89B54" />
-      <rect x="6" y="12" width="3" height="3" fill="#C89B54" />
-      <rect x="-9" y="21" width="18" height="2" fill="#63493A" />
-      <rect x="-18" y="14" width="6" height="4" fill="#9EA3A8" />
-      <rect x="12" y="14" width="6" height="4" fill="#9EA3A8" />
-      <g class="doom-magic">
-        <rect x="-22" y="6" width="6" height="6" fill="#72B07D" />
-        <rect x="-20" y="8" width="2" height="2" fill="#EDE4DA" />
-        <rect x="16" y="6" width="6" height="6" fill="#72B07D" />
-        <rect x="18" y="8" width="2" height="2" fill="#EDE4DA" />
+    <!-- 3. DR. STRANGE -->
+    <g id="doctor-strange" transform="translate(279 155) scale(1.55)">
+      <g class="strange-float pixel">
+        <rect x="-11" y="3" width="22" height="24" fill="#7A2A26" />
+        <rect x="-12" y="2" width="5" height="8" fill="#913530" />
+        <rect x="7" y="2" width="5" height="8" fill="#913530" />
+        <rect x="-6" y="0" width="12" height="3" fill="#26211E" />
+        <rect x="-4" y="3" width="8" height="6" fill="#D4A789" />
+        <rect x="-6" y="3" width="2" height="3" fill="#B8ABA0" />
+        <rect x="4" y="3" width="2" height="3" fill="#B8ABA0" />
+        <rect x="-6" y="9" width="12" height="17" fill="#34495E" />
+        <rect x="-2" y="11" width="4" height="3" fill="#dfb465" />
+        <rect x="-1" y="12" width="2" height="1" fill="#72B07D" />
+        <rect x="-5" y="26" width="4" height="5" fill="#1F1A17" />
+        <rect x="1" y="26" width="4" height="5" fill="#1F1A17" />
+        <g transform="translate(22 14)">
+          <circle r="15" fill="#d3834e" opacity=".13" />
+          <g class="strange-ring">
+            <rect x="-7" y="-7" width="14" height="14" fill="none" stroke="#C88A55" stroke-width="2" />
+            <rect x="-5" y="-5" width="10" height="10" fill="none" stroke="#EDE4DA" stroke-width="1" transform="rotate(45)" />
+          </g>
+        </g>
       </g>
-      <rect x="-8" y="27" width="6" height="6" fill="#767C82" />
-      <rect x="2" y="27" width="6" height="6" fill="#767C82" />
     </g>
-  </g>
 
-  <!-- 5. THOR -->
-  <g transform="translate(568, 60)">
-    <g class="thor-hover pixel">
-      <g class="thor-zap">
-        <rect x="12" y="-22" width="3" height="8" fill="#E5C77B" />
-        <rect x="9" y="-14" width="3" height="6" fill="#EDE4DA" />
-        <rect x="12" y="-8" width="3" height="6" fill="#E5C77B" />
+    <!-- Doctor Doom: oversized mask, fluttering cloak and charged gauntlets -->
+    <g id="doctor-doom" transform="translate(420 104) scale(2.75)">
+      <g class="doom-float pixel">
+        <path class="doom-cape" d="M-13 12h26v5h4v5h3v14h-6v3h-29v-3h-5V22h3v-5h4z" fill="#203c30" stroke="#11251d" stroke-width="1.65" />
+        <path d="M-9 13h18v4h3v15h-4v6H2v-6h-4v6h-6v-6h-4V17h3z" fill="#569366" stroke="#1e3227" stroke-width="1.2" />
+        <path d="M-10 16h20v10H-10z" fill="#7b8c8b" />
+        <path d="M-7 19h14v5H-7z" fill="#b8c4b5" />
+        <path d="M-12 16h4v4h-4zM8 16h4v4H8z" fill="#dfb96d" />
+        <path d="M-12 27h24v3h-24z" fill="#54493c" />
+        <path d="M-2 27h4v3h-4zM-8 34h6v4h-6zM2 34h6v4H2z" fill="#a2af9e" />
+        <path d="M-10 0h20v3h4v13h-4v2h-20v-2h-4V3h4z" fill="#66a777" stroke="#20352a" stroke-width="1.2" />
+        <path d="M-9 2h18v2H-9zM-13 4h3v9h-3z" fill="#98cb90" />
+        <path d="M-8 4h16v2h2v8H7v3H-7v-3h-3V6h2z" fill="#d3d9c8" />
+        <path d="M-7 6h14v2H-7zM-7 14h14v3H-7z" fill="#899994" />
+        <path d="M-7 8h5v3h-5zM2 8h5v3H2zM-3 13h6v1h-6zM-1 11h2v2h-2z" fill="#283537" />
+        <path class="doom-eyes" d="M-6 8h3v1h-3zM3 8h3v1H3z" fill="#d4ffae" />
+        <path d="M-18 17h6v5h-6zM12 17h6v5h-6z" fill="#b4c5b6" />
+        <g class="doom-magic">
+          <path d="M-24 12h4v-4h2v4h4v2h-4v4h-2v-4h-4zM14 12h4v-4h2v4h4v2h-4v4h-2v-4h-4z" fill="#91ef9b" />
+          <path d="M-20 12h2v2h-2zM18 12h2v2h-2z" fill="#e2ffd2" />
+        </g>
       </g>
-      <rect x="-12" y="10" width="24" height="19" fill="#8E3631" />
-      <rect x="-6" y="0" width="12" height="5" fill="#B5BBC2" />
-      <rect x="-10" y="-2" width="4" height="5" fill="#EDE4DA" />
-      <rect x="6" y="-2" width="4" height="5" fill="#EDE4DA" />
-      <rect x="-5" y="5" width="10" height="5" fill="#D4A789" />
-      <rect x="-4" y="8" width="8" height="2" fill="#C89B54" />
-      <rect x="-7" y="10" width="14" height="13" fill="#363A40" />
-      <rect x="-5" y="12" width="3" height="3" fill="#C2C6CC" />
-      <rect x="2" y="12" width="3" height="3" fill="#C2C6CC" />
-      <rect x="-5" y="17" width="3" height="3" fill="#C2C6CC" />
-      <rect x="2" y="17" width="3" height="3" fill="#C2C6CC" />
-      <rect x="7" y="6" width="4" height="8" fill="#D4A789" />
-      <rect x="11" y="4" width="2" height="6" fill="#8C6239" />
-      <rect x="8" y="-2" width="9" height="6" fill="#C2C6CC" />
-      <rect x="-6" y="23" width="5" height="7" fill="#4A4039" />
-      <rect x="1" y="23" width="5" height="7" fill="#4A4039" />
     </g>
-  </g>
 
-  <!-- 6. LOKI -->
-  <g transform="translate(724, 72)">
-    <g class="loki-phase pixel">
-      <rect x="-9" y="-9" width="3" height="9" fill="#C4A24E" />
-      <rect x="-6" y="-9" width="3" height="3" fill="#C4A24E" />
-      <rect x="6" y="-9" width="3" height="9" fill="#C4A24E" />
-      <rect x="3" y="-9" width="3" height="3" fill="#C4A24E" />
-      <rect x="-6" y="0" width="12" height="3" fill="#C4A24E" />
-      <rect x="-5" y="3" width="10" height="6" fill="#D9B69E" />
-      <rect x="-7" y="3" width="2" height="6" fill="#1D1A18" />
-      <rect x="5" y="3" width="2" height="6" fill="#1D1A18" />
-      <rect x="-11" y="9" width="22" height="20" fill="#2F5941" />
-      <rect x="-6" y="9" width="12" height="15" fill="#1F2A24" />
-      <rect x="-4" y="11" width="8" height="2" fill="#C4A24E" />
-      <rect x="-2" y="13" width="4" height="6" fill="#C4A24E" />
-      <rect x="-14" y="3" width="2" height="24" fill="#C4A24E" />
-      <rect x="-15" y="0" width="4" height="4" fill="#72B07D" />
-      <rect x="-5" y="24" width="4" height="6" fill="#1D1A18" />
-      <rect x="1" y="24" width="4" height="6" fill="#1D1A18" />
+    <!-- 5. THOR -->
+    <g id="thor" transform="translate(560 121) scale(1.58)">
+      <g class="thor-hover pixel">
+        <path d="M-14 34h7v2h-7zM-8 41h4v2h-4zM8 39h5v2H8z" fill="#7795af" opacity=".55" />
+        <g class="thor-zap">
+          <path d="M14 -34h9v4h-5v6h-5v6h7v4h-5v5h-3v6H9v-9h4v-4H7v-5h4v-6h3z" fill="#93c8f5" />
+          <path d="M21 -27h3v3h-3zM4 -23h3v3H4zM21 -11h3v3h-3z" fill="#c8ebff" />
+        </g>
+        <rect x="-12" y="10" width="24" height="19" fill="#8E3631" />
+        <rect x="-6" y="0" width="12" height="5" fill="#B5BBC2" />
+        <rect x="-10" y="-2" width="4" height="5" fill="#EDE4DA" />
+        <rect x="6" y="-2" width="4" height="5" fill="#EDE4DA" />
+        <rect x="-5" y="5" width="10" height="5" fill="#D4A789" />
+        <rect x="-4" y="8" width="8" height="2" fill="#dfb465" />
+        <rect x="-7" y="10" width="14" height="13" fill="#363A40" />
+        <rect x="-5" y="12" width="3" height="3" fill="#C2C6CC" />
+        <rect x="2" y="12" width="3" height="3" fill="#C2C6CC" />
+        <rect x="-5" y="17" width="3" height="3" fill="#C2C6CC" />
+        <rect x="2" y="17" width="3" height="3" fill="#C2C6CC" />
+        <rect x="7" y="6" width="4" height="8" fill="#D4A789" />
+        <rect x="11" y="4" width="2" height="6" fill="#8C6239" />
+        <rect x="8" y="-2" width="9" height="6" fill="#C2C6CC" />
+        <rect x="-6" y="23" width="5" height="7" fill="#4A4039" />
+        <rect x="1" y="23" width="5" height="7" fill="#4A4039" />
+      </g>
     </g>
-  </g>
 
-  <!-- 7. CAPTAIN AMERICA -->
-  <g transform="translate(150, 178)">
-    <g class="cap-patrol pixel">
-      <rect x="-6" y="-32" width="12" height="6" fill="#3B5878" />
-      <rect x="-1" y="-31" width="2" height="2" fill="#EDE4DA" />
-      <rect x="-4" y="-26" width="8" height="3" fill="#D4A789" />
-      <rect x="-7" y="-23" width="14" height="12" fill="#3B5878" />
-      <rect x="-1" y="-21" width="3" height="3" fill="#EDE4DA" />
-      <rect x="-6" y="-15" width="12" height="3" fill="#EDE4DA" />
-      <rect x="-4" y="-15" width="3" height="3" fill="#A33D36" />
-      <rect x="1" y="-15" width="3" height="3" fill="#A33D36" />
-      <rect x="-6" y="-11" width="5" height="6" fill="#3B5878" />
-      <rect x="1" y="-11" width="5" height="6" fill="#3B5878" />
-      <rect x="-6" y="-5" width="5" height="5" fill="#8E3631" />
-      <rect x="1" y="-5" width="5" height="5" fill="#8E3631" />
-      <rect x="5" y="-23" width="12" height="12" fill="#A33D36" />
-      <rect x="7" y="-21" width="8" height="8" fill="#EDE4DA" />
-      <rect x="9" y="-19" width="4" height="4" fill="#3B5878" />
-      <rect x="10" y="-18" width="2" height="2" fill="#EDE4DA" />
+    <!-- 6. LOKI -->
+    <g id="loki" transform="translate(742 169) scale(1.65)">
+      <path d="M-23 4h3V0h3v4h4v3h-4v4h-3V7h-3zM29 5h3V1h3v4h4v3h-4v4h-3V8h-3z" fill="#bce48f" class="loki-spark pixel" />
+      <g class="loki-phase pixel">
+        <rect x="-9" y="-9" width="3" height="9" fill="#C4A24E" />
+        <rect x="-6" y="-9" width="3" height="3" fill="#C4A24E" />
+        <rect x="6" y="-9" width="3" height="9" fill="#C4A24E" />
+        <rect x="3" y="-9" width="3" height="3" fill="#C4A24E" />
+        <rect x="-6" y="0" width="12" height="3" fill="#C4A24E" />
+        <rect x="-5" y="3" width="10" height="6" fill="#D9B69E" />
+        <rect x="-7" y="3" width="2" height="6" fill="#1D1A18" />
+        <rect x="5" y="3" width="2" height="6" fill="#1D1A18" />
+        <rect x="-11" y="9" width="22" height="20" fill="#2F5941" />
+        <rect x="-6" y="9" width="12" height="15" fill="#1F2A24" />
+        <rect x="-4" y="11" width="8" height="2" fill="#C4A24E" />
+        <rect x="-2" y="13" width="4" height="6" fill="#C4A24E" />
+        <rect x="-14" y="3" width="2" height="24" fill="#C4A24E" />
+        <rect x="-15" y="0" width="4" height="4" fill="#72B07D" />
+        <rect x="-5" y="24" width="4" height="6" fill="#1D1A18" />
+        <rect x="1" y="24" width="4" height="6" fill="#1D1A18" />
+      </g>
     </g>
-  </g>
 
-  <!-- 8. BLACK PANTHER -->
-  <g transform="translate(505, 178)">
-    <g class="panther-prowl pixel">
-      <rect x="-6" y="-29" width="3" height="3" fill="#232024" />
-      <rect x="3" y="-29" width="3" height="3" fill="#232024" />
-      <rect x="-6" y="-26" width="12" height="8" fill="#232024" />
-      <rect x="-4" y="-23" width="3" height="2" fill="#D8D2E0" />
-      <rect x="1" y="-23" width="3" height="2" fill="#D8D2E0" />
-      <rect x="-7" y="-18" width="14" height="11" fill="#232024" />
-      <rect x="-5" y="-17" width="10" height="2" fill="#8C6BB8" />
-      <rect x="-3" y="-13" width="6" height="2" fill="#7E5EA8" />
-      <rect x="-11" y="-15" width="4" height="5" fill="#232024" />
-      <rect x="-12" y="-10" width="3" height="2" fill="#C2C6CC" />
-      <rect x="7" y="-15" width="4" height="5" fill="#232024" />
-      <rect x="9" y="-10" width="3" height="2" fill="#C2C6CC" />
-      <rect x="-8" y="-7" width="5" height="7" fill="#1C191D" />
-      <rect x="3" y="-7" width="5" height="7" fill="#1C191D" />
+    <!-- 7. CAPTAIN AMERICA -->
+    <g id="captain-america" transform="translate(151 222) scale(1.5)">
+      <g class="cap-patrol pixel">
+        <rect x="-6" y="-32" width="12" height="6" fill="#3B5878" />
+        <rect x="-1" y="-31" width="2" height="2" fill="#EDE4DA" />
+        <rect x="-4" y="-26" width="8" height="3" fill="#D4A789" />
+        <rect x="-7" y="-23" width="14" height="12" fill="#3B5878" />
+        <rect x="-1" y="-21" width="3" height="3" fill="#EDE4DA" />
+        <rect x="-6" y="-15" width="12" height="3" fill="#EDE4DA" />
+        <rect x="-4" y="-15" width="3" height="3" fill="#A33D36" />
+        <rect x="1" y="-15" width="3" height="3" fill="#A33D36" />
+        <rect x="-6" y="-11" width="5" height="6" fill="#3B5878" />
+        <rect x="1" y="-11" width="5" height="6" fill="#3B5878" />
+        <rect x="-6" y="-5" width="5" height="5" fill="#8E3631" />
+        <rect x="1" y="-5" width="5" height="5" fill="#8E3631" />
+        <rect x="5" y="-23" width="12" height="12" fill="#A33D36" />
+        <rect x="7" y="-21" width="8" height="8" fill="#EDE4DA" />
+        <rect x="9" y="-19" width="4" height="4" fill="#3B5878" />
+        <rect x="10" y="-18" width="2" height="2" fill="#EDE4DA" />
+      </g>
     </g>
-  </g>
 
-  <!-- 9. HULK -->
-  <g transform="translate(676, 178)">
-    <g class="hulk-dust pixel">
-      <rect x="-24" y="-3" width="6" height="3" fill="#7E7268" />
-      <rect x="18" y="-3" width="6" height="3" fill="#7E7268" />
-      <rect x="-18" y="-6" width="3" height="3" fill="#4A4039" />
-      <rect x="15" y="-6" width="3" height="3" fill="#4A4039" />
+    <!-- 8. BLACK PANTHER -->
+    <g id="black-panther" transform="translate(518 222) scale(1.42)">
+      <g class="panther-prowl pixel">
+        <rect x="-6" y="-29" width="3" height="3" fill="#393142" />
+        <rect x="3" y="-29" width="3" height="3" fill="#393142" />
+        <rect x="-6" y="-26" width="12" height="8" fill="#393142" />
+        <rect x="-4" y="-23" width="3" height="2" fill="#D8D2E0" />
+        <rect x="1" y="-23" width="3" height="2" fill="#D8D2E0" />
+        <rect x="-7" y="-18" width="14" height="11" fill="#393142" />
+        <rect x="-5" y="-17" width="10" height="2" fill="#8C6BB8" />
+        <rect x="-3" y="-13" width="6" height="2" fill="#7E5EA8" />
+        <rect x="-11" y="-15" width="4" height="5" fill="#393142" />
+        <rect x="-12" y="-10" width="3" height="2" fill="#C2C6CC" />
+        <rect x="7" y="-15" width="4" height="5" fill="#393142" />
+        <rect x="9" y="-10" width="3" height="2" fill="#C2C6CC" />
+        <rect x="-8" y="-7" width="5" height="7" fill="#1C191D" />
+        <rect x="3" y="-7" width="5" height="7" fill="#1C191D" />
+      </g>
     </g>
-    <g class="hulk-stomp pixel">
-      <rect x="-8" y="-37" width="16" height="4" fill="#1D1A18" />
-      <rect x="-8" y="-33" width="16" height="7" fill="#5B7A4A" />
-      <rect x="-6" y="-30" width="4" height="2" fill="#14110F" />
-      <rect x="2" y="-30" width="4" height="2" fill="#14110F" />
-      <rect x="-14" y="-26" width="28" height="14" fill="#5B7A4A" />
-      <rect x="-10" y="-22" width="20" height="3" fill="#48633A" />
-      <rect x="-19" y="-21" width="6" height="11" fill="#5B7A4A" />
-      <rect x="13" y="-21" width="6" height="11" fill="#5B7A4A" />
-      <rect x="-12" y="-12" width="24" height="6" fill="#4B3B54" />
-      <rect x="-11" y="-6" width="8" height="6" fill="#5B7A4A" />
-      <rect x="3" y="-6" width="8" height="6" fill="#5B7A4A" />
+
+    <!-- 9. HULK -->
+    <g id="hulk" transform="translate(654 222) scale(1.55)">
+      <g class="hulk-dust pixel">
+        <rect x="-24" y="-3" width="6" height="3" fill="#7E7268" />
+        <rect x="18" y="-3" width="6" height="3" fill="#7E7268" />
+        <rect x="-18" y="-6" width="3" height="3" fill="#4A4039" />
+        <rect x="15" y="-6" width="3" height="3" fill="#4A4039" />
+      </g>
+      <g class="hulk-stomp pixel">
+        <rect x="-8" y="-37" width="16" height="4" fill="#1D1A18" />
+        <rect x="-8" y="-33" width="16" height="7" fill="#83af63" />
+        <rect x="-6" y="-30" width="4" height="2" fill="#14110F" />
+        <rect x="2" y="-30" width="4" height="2" fill="#14110F" />
+        <rect x="-14" y="-26" width="28" height="14" fill="#83af63" />
+        <rect x="-10" y="-22" width="20" height="3" fill="#48633A" />
+        <rect x="-19" y="-21" width="6" height="11" fill="#83af63" />
+        <rect x="13" y="-21" width="6" height="11" fill="#83af63" />
+        <rect x="-12" y="-12" width="24" height="6" fill="#4B3B54" />
+        <rect x="-11" y="-6" width="8" height="6" fill="#83af63" />
+        <rect x="3" y="-6" width="8" height="6" fill="#83af63" />
+      </g>
     </g>
+
+    <!-- Glass texture and console bezel -->
+    <rect x="9" y="9" width="822" height="258" fill="url(#scanlines)" />
+    <path d="M9 9h822v50H9z" fill="#121819" />
+    <path d="M9 58h822v1H9z" fill="#414d44" />
+    <path d="M96 57h28v5h-9v5h-10v-5h-9z" fill="#677365" class="pixel" />
+    <path d="M108 62h4v4h-4z" fill="#c3cabc" class="pixel" />
+    <path d="M28 23h8v4h4v8h-4v4h-8v-4h-4v-8h4z" fill="#9be38e" class="pixel" />
+    <path d="M29 28h6v6h-6z" fill="#2f5940" class="pixel" />
+    <text x="52" y="44" fill="#f3ecd9" font-size="29" font-weight="800" letter-spacing="2">DOOMSDAY</text>
+    <text x="809" y="39" text-anchor="end" fill="#a7c1a7" font-size="19" font-weight="700" letter-spacing="1">SECTOR 616</text>
+    <path d="M23 249v5h17m777-5v5h-17" fill="none" stroke="#75806c" stroke-width="2" class="pixel" />
   </g>
+  <rect x="9" y="9" width="822" height="258" rx="10" fill="none" stroke="#303c33" />
 </svg>
