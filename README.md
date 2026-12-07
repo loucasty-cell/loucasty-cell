@@ -50,11 +50,13 @@ Engineering student building product-ready AI software and full-stack applicatio
 
 ## Tech stack
 
-![Python](./assets/tech/python.svg) ![Java](./assets/tech/java.svg) ![C#](./assets/tech/csharp.svg) ![JavaScript](./assets/tech/javascript.svg) ![TypeScript](./assets/tech/typescript.svg) ![SQL](./assets/tech/sql.svg)
+![Python](./assets/tech/python.svg) ![Java](./assets/tech/java.svg) ![C#](./assets/tech/csharp.svg) ![JavaScript](./assets/tech/javascript.svg) ![TypeScript](./assets/tech/typescript.svg)
 
-![React Native](./assets/tech/react-native.svg) ![Vite](./assets/tech/vite.svg) ![Three.js](./assets/tech/threejs.svg) ![Tailwind CSS](./assets/tech/tailwindcss.svg) ![HTML](./assets/tech/html.svg) ![CSS](./assets/tech/css.svg)
+![React Native](./assets/tech/react-native.svg) ![Vite](./assets/tech/vite.svg) ![Three.js](./assets/tech/threejs.svg) ![Tailwind CSS](./assets/tech/tailwindcss.svg) ![HTML](./assets/tech/html.svg) ![CSS](./assets/tech/css.svg) ![Blender](./assets/tech/blender.svg)
 
-![FastAPI](./assets/tech/fastapi.svg) ![Machine learning](./assets/tech/machine-learning.svg) ![PyTorch](./assets/tech/pytorch.svg) ![OpenCV](./assets/tech/opencv.svg)
+![FastAPI](./assets/tech/fastapi.svg) ![Spring Boot](./assets/tech/spring-boot.svg) ![SQL](./assets/tech/sql.svg) ![PostgreSQL](./assets/tech/postgresql.svg) ![SQLite](./assets/tech/sqlite.svg)
+
+![Machine learning](./assets/tech/machine-learning.svg) ![PyTorch](./assets/tech/pytorch.svg) ![OpenCV](./assets/tech/opencv.svg)
 
 ## Contribution telemetry
 
