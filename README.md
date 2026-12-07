@@ -5,15 +5,15 @@
   </picture>
 </div>
 
-# Lin Htet Aung
-
-Engineering student building **domain-specific interfaces, spatial telemetry dashboards, and ReAct agent pipelines**. I draw on mission-console design to make dense data readable and system state easy to inspect.
-
-[Repositories](https://github.com/loucasty-cell?tab=repositories) · [3D pet console source](./index.html) · [Email](mailto:linnhtetaung@uit.edu.mm)
-
 <!-- DOOMSDAY_STATUS:START -->
 > **Active Sector Lead:** `DR. DOOM` · Sector 616
 <!-- DOOMSDAY_STATUS:END -->
+
+# Lin Htet Aung
+
+Engineering student building specialized interfaces, spatial dashboards, and ReAct agents.
+
+[Projects](https://github.com/loucasty-cell?tab=repositories) · [3D pet source](./index.html) · [Email](mailto:linnhtetaung@uit.edu.mm)
 
 ## Active builds
 
@@ -27,7 +27,7 @@ Engineering student building **domain-specific interfaces, spatial telemetry das
 <div align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/flight-scenes-still.png" />
-    <img src="./assets/flight-scenes.svg" width="840" height="406" alt="Four pixel-art scenes. Spider-Man swings from a web, Thor flies with lightning, Tony Stark suits up as Iron Man and takes off, and Deadpool fires two cartoon bursts with sparks and smoke." />
+    <img src="./assets/flight-scenes.svg" width="840" height="406" alt="Four pixel-art scenes. Spider-Man swings from a web, Thor flies with lightning, Tony Stark's red-and-gold nanotech suit grows from his arc reactor before takeoff, and Deadpool fires two cartoon bursts with sparks and smoke." />
   </picture>
 </div>
 
