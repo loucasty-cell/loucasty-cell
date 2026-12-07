@@ -11,7 +11,7 @@
 
 # Lin Htet Aung
 
-Engineering student building specialized interfaces, spatial dashboards, and ReAct agents.
+Engineering student building product-ready AI software and full-stack applications.
 
 [Projects](https://github.com/loucasty-cell?tab=repositories) · [3D pet source](./index.html) · [Email](mailto:linnhtetaung@uit.edu.mm)
 
@@ -47,6 +47,14 @@ Engineering student building specialized interfaces, spatial dashboards, and ReA
 - Prototype with real inputs and label simulated data.
 
 </details>
+
+## Tech stack
+
+![Python](./assets/tech/python.svg) ![Java](./assets/tech/java.svg) ![C#](./assets/tech/csharp.svg) ![JavaScript](./assets/tech/javascript.svg) ![TypeScript](./assets/tech/typescript.svg) ![SQL](./assets/tech/sql.svg)
+
+![React Native](./assets/tech/react-native.svg) ![Vite](./assets/tech/vite.svg) ![Three.js](./assets/tech/threejs.svg) ![Tailwind CSS](./assets/tech/tailwindcss.svg) ![HTML](./assets/tech/html.svg) ![CSS](./assets/tech/css.svg)
+
+![FastAPI](./assets/tech/fastapi.svg) ![Machine learning](./assets/tech/machine-learning.svg) ![PyTorch](./assets/tech/pytorch.svg) ![OpenCV](./assets/tech/opencv.svg)
 
 ## Contribution telemetry
 

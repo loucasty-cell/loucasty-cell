@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="146" height="28" viewBox="0 0 146 28" role="img" aria-label="Machine learning">
+  <rect x=".5" y=".5" width="145" height="27" rx="6" fill="#171d26" stroke="#374252"/>
+  <g transform="translate(8 5)" fill="none" stroke="#c7abf7" stroke-width="1.45" stroke-linecap="round"><path d="m4 4 5 5-5 5m5-5 5-5m-5 5 5 5"/><circle cx="4" cy="4" r="2" fill="#171d26"/><circle cx="14" cy="4" r="2" fill="#171d26"/><circle cx="9" cy="9" r="2" fill="#171d26"/><circle cx="4" cy="14" r="2" fill="#171d26"/><circle cx="14" cy="14" r="2" fill="#171d26"/></g>
+  <text x="33" y="18" fill="#e6edf3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600">Machine learning</text>
+</svg>
