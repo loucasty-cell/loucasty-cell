@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 276" width="840" height="276" role="img" aria-labelledby="stage-title stage-desc">
   <title id="stage-title">Doomsday · Sector 616</title>
-  <desc id="stage-desc">Nine pixel-art Marvel characters gather on a rooftop. Doctor Doom floats in front of a green portal while Spider-Man swings, Iron Man fires his thrusters, Thor calls lightning and Hulk stomps.</desc>
+  <desc id="stage-desc">Nine pixel-art Marvel characters gather on a rooftop. Doctor Doom floats in front of a green portal while Spider-Man swings, Iron Man fires his thrusters, Thor calls lightning and Hulk stomps. Their attacks leave web trails, sparks, rune bursts, a spinning shield, and pixel shockwaves.</desc>
   <defs>
     <linearGradient id="sky" x2="0" y2="1">
       <stop stop-color="#14171c" />
@@ -21,13 +21,24 @@
       .pixel { shape-rendering: crispEdges; }
       text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
       @media (prefers-reduced-motion: no-preference) {
+        /* Attacks use short, staggered bursts over the ambient loops. */
+        .web-shot { animation: web-shot 9s steps(5, end) infinite; }
+        .repulsor { animation: repulsor 9s steps(6, end) -7.5s infinite; }
+        .spell-burst { animation: spell-burst 9s steps(6, end) -5.9s infinite; }
+        .doom-shockwave { animation: doom-shockwave 9s steps(12, end) -4.7s infinite; }
+        .thor-strike { animation: bolt 5.8s steps(1, end) -2s infinite; }
+        .loki-decoy { animation: decoy 5s steps(5, end) infinite; }
+        .shield-throw { animation: shield-throw 9s steps(12, end) -2.3s infinite; }
+        .claw-trail { animation: claw-trail 4.2s steps(6, end) infinite; }
+        .hulk-shockwave { animation: hulk-shockwave 4s steps(7, end) -1s infinite; }
+
         .spidey-swing { animation: swing 3.6s ease-in-out infinite; }
         .iron-hover { animation: flight 4.8s steps(15, end) infinite; }
         .iron-flame { transform-origin: 0 30px; animation: thrust .55s steps(3, end) infinite; }
         .strange-float { animation: hover 3.6s steps(5, end) -.9s infinite; }
         .strange-ring { animation: orbit 4s steps(24, end) infinite; }
         .doom-float { animation: hover 3s steps(5, end) -.4s infinite; }
-        .doom-cape { transform-origin: 0 13px; animation: cape 3s steps(4, end) infinite; }
+        .doom-cape { transform-origin: 0 15px; animation: cape 3s steps(4, end) infinite; }
         .doom-magic { animation: charge 3s steps(6, end) infinite; }
         .doom-eyes { animation: blink 5s steps(1, end) -1s infinite; }
         .portal-dashes { stroke-dasharray: 16 10 4 10; animation: portal-flow 4s steps(20, end) infinite; }
@@ -58,7 +69,7 @@
       }
       @keyframes hover { 50% { transform: translateY(-6px); } }
       @keyframes orbit { to { transform: rotate(360deg); } }
-      @keyframes cape { 50% { transform: skewX(-8deg) scaleX(1.07); } }
+      @keyframes cape { 50% { transform: skewX(-9deg) scaleX(1.09); } }
       @keyframes charge { 50% { opacity: .46; } }
       @keyframes blink { 93%, 96% { opacity: 0; } }
       @keyframes portal-flow { to { stroke-dashoffset: -40; } }
@@ -105,7 +116,59 @@
         90% { opacity: .9; }
         99% { opacity: 0; transform: scaleX(1.7) translateY(-4px); }
       }
-      .thor-zap, .hulk-dust, .loki-spark { opacity: 0; }
+      @keyframes web-shot {
+        0%, 12% { opacity: 0; transform: scaleX(0); }
+        15% { opacity: 1; transform: scaleX(.25); }
+        20% { opacity: .85; transform: scaleX(1); }
+        26%, 100% { opacity: 0; transform: scaleX(1); }
+      }
+      @keyframes repulsor {
+        0%, 8% { opacity: 0; transform: translateX(0); }
+        10% { opacity: 1; transform: translateX(0); }
+        18% { opacity: .75; transform: translateX(47px); }
+        20%, 100% { opacity: 0; transform: translateX(62px); }
+      }
+      @keyframes spell-burst {
+        0%, 12% { opacity: 0; transform: scale(.4) rotate(0deg); }
+        16% { opacity: 1; transform: scale(.9) rotate(20deg); }
+        25% { opacity: .68; transform: scale(1.2) rotate(38deg); }
+        30%, 100% { opacity: 0; transform: scale(1.55) rotate(50deg); }
+      }
+      @keyframes doom-shockwave {
+        0%, 19% { opacity: 0; transform: scale(.45); }
+        23% { opacity: .9; transform: scale(.74); }
+        33% { opacity: .45; transform: scale(1.24); }
+        38%, 100% { opacity: 0; transform: scale(1.5); }
+      }
+      @keyframes decoy {
+        0%, 33%, 57%, 87%, 100% { opacity: 0; }
+        40% { opacity: .65; transform: translateX(-4px); }
+        48% { opacity: .35; transform: translateX(-10px); }
+        91% { opacity: .6; transform: translateX(14px); }
+        98% { opacity: 0; transform: translateX(4px); }
+      }
+      @keyframes shield-throw {
+        0%, 21%, 49%, 100% { transform: translate(0, 0) rotate(0deg); }
+        28% { transform: translate(31px, -14px) rotate(155deg); }
+        35% { transform: translate(65px, -16px) rotate(300deg); }
+        42% { transform: translate(40px, -2px) rotate(515deg); }
+        48% { transform: translate(8px, 0) rotate(720deg); }
+      }
+      @keyframes claw-trail {
+        0%, 31% { opacity: 0; transform: translate(-6px, 2px); }
+        40% { opacity: 1; transform: translate(0, 0); }
+        50% { opacity: .74; transform: translate(13px, -3px); }
+        58%, 100% { opacity: 0; transform: translate(20px, -5px); }
+      }
+      @keyframes hulk-shockwave {
+        0%, 88% { opacity: 0; transform: scaleX(.35); }
+        90% { opacity: .95; transform: scaleX(.75); }
+        96% { opacity: .55; transform: scaleX(1.5); }
+        100% { opacity: 0; transform: scaleX(1.9); }
+      }
+      .combat-fx, .thor-zap, .hulk-dust, .loki-spark { opacity: 0; }
+      .web-shot { transform-origin: 7px 66px; }
+      .shield-throw { transform-origin: 11px -17px; }
     </style>
   </defs>
 
@@ -154,9 +217,21 @@
       <ellipse cx="731" cy="222" rx="25" ry="4" />
     </g>
 
+    <!-- Doom's energy wave expands from the portal beneath the cast. -->
+    <g transform="translate(420 152)" class="pixel">
+      <g class="doom-shockwave combat-fx" fill="none">
+        <path d="M-29-48H29v8h15v12h10v12h8v32h-8v12H44v12H29v8h-58v-8h-15V28h-10V16h-8v-32h8v-12h10v-12h15z" stroke="#adfa9e" stroke-width="3" />
+        <path d="M-37-54h-10v8M41-52h8v8M46 49h9v-8M-45 52h-9v-8" stroke="#76d8a0" stroke-width="3" />
+      </g>
+    </g>
+
     <!-- 1. SPIDER-MAN -->
     <g id="spider-man" transform="translate(110 62) scale(1.45)">
       <g class="spidey-swing pixel">
+        <g class="web-shot combat-fx" fill="#f6deeb">
+          <path d="M7 65h11v-2h11v-2h12v-2h9v2h-9v2H29v2H18v2H7z" />
+          <path d="M49 56h2v3h4v2h-4v4h-2v-4h-3v-2h3zM41 55h2v2h-2z" fill="#f59da7" />
+        </g>
         <rect x="-1" y="0" width="2" height="54" fill="#e7dace" opacity=".87" />
         <rect x="-3" y="50" width="6" height="4" fill="#df6058" />
         <rect x="-6" y="54" width="12" height="9" fill="#df6058" />
@@ -175,6 +250,11 @@
     <!-- 2. IRON MAN -->
     <g id="iron-man" transform="translate(219 108) scale(1.52)">
       <g class="iron-hover pixel">
+        <g class="repulsor combat-fx">
+          <path d="M10 12h7v-2h9v2h7v4h-7v2h-9v-2h-7z" fill="#507ddd" />
+          <path d="M16 13h15v2H16zM35 12h3v4h-3z" fill="#b8f5ff" />
+          <path d="M12 8h3v2h-3zM8 18h4v2H8z" fill="#ffa665" />
+        </g>
         <rect x="-6" y="0" width="12" height="9" fill="#c64f47" />
         <rect x="-4" y="2" width="8" height="6" fill="#dfb465" />
         <rect x="-3" y="4" width="2" height="2" fill="#D8ECEE" />
@@ -213,6 +293,10 @@
         <rect x="1" y="26" width="4" height="5" fill="#1F1A17" />
         <g transform="translate(22 14)">
           <circle r="15" fill="#d3834e" opacity=".13" />
+          <g class="spell-burst combat-fx">
+            <path d="M0-18 18 0 0 18-18 0zM-13-13h26v26h-26z" fill="none" stroke="#ffb363" stroke-width="1.5" />
+            <path d="M-2-20h4v4h-4zM16-2h4v4h-4zM-2 16h4v4h-4zM-20-2h4v4h-4z" fill="#ffe0b3" />
+          </g>
           <g class="strange-ring">
             <rect x="-7" y="-7" width="14" height="14" fill="none" stroke="#C88A55" stroke-width="2" />
             <rect x="-5" y="-5" width="10" height="10" fill="none" stroke="#EDE4DA" stroke-width="1" transform="rotate(45)" />
@@ -221,26 +305,60 @@
       </g>
     </g>
 
-    <!-- Doctor Doom: oversized mask, fluttering cloak and charged gauntlets -->
-    <g id="doctor-doom" transform="translate(420 104) scale(2.75)">
+    <!-- Doctor Doom: wind-torn cloak, armored stance and a spark in the open hand. -->
+    <g id="doctor-doom" transform="translate(418 96) scale(2.65)">
       <g class="doom-float pixel">
-        <path class="doom-cape" d="M-13 12h26v5h4v5h3v14h-6v3h-29v-3h-5V22h3v-5h4z" fill="#203c30" stroke="#11251d" stroke-width="1.65" />
-        <path d="M-9 13h18v4h3v15h-4v6H2v-6h-4v6h-6v-6h-4V17h3z" fill="#569366" stroke="#1e3227" stroke-width="1.2" />
-        <path d="M-10 16h20v10H-10z" fill="#7b8c8b" />
-        <path d="M-7 19h14v5H-7z" fill="#b8c4b5" />
-        <path d="M-12 16h4v4h-4zM8 16h4v4H8z" fill="#dfb96d" />
-        <path d="M-12 27h24v3h-24z" fill="#54493c" />
-        <path d="M-2 27h4v3h-4zM-8 34h6v4h-6zM2 34h6v4H2z" fill="#a2af9e" />
-        <path d="M-10 0h20v3h4v13h-4v2h-20v-2h-4V3h4z" fill="#66a777" stroke="#20352a" stroke-width="1.2" />
-        <path d="M-9 2h18v2H-9zM-13 4h3v9h-3z" fill="#98cb90" />
-        <path d="M-8 4h16v2h2v8H7v3H-7v-3h-3V6h2z" fill="#d3d9c8" />
-        <path d="M-7 6h14v2H-7zM-7 14h14v3H-7z" fill="#899994" />
-        <path d="M-7 8h5v3h-5zM2 8h5v3H2zM-3 13h6v1h-6zM-1 11h2v2h-2z" fill="#283537" />
-        <path class="doom-eyes" d="M-6 8h3v1h-3zM3 8h3v1H3z" fill="#d4ffae" />
-        <path d="M-18 17h6v5h-6zM12 17h6v5h-6z" fill="#b4c5b6" />
+        <g class="doom-cape">
+          <path d="M-12 12h24v2h7v4h4v6h4v5h5v5h4v8h-8v-3h-7v-4h-6v5h-4v-5h-25v5h-5v4h-9v-5h-4v-8h3v-7h4v-7h6v-3h7z" fill="#0b2118" stroke="#0b1714" stroke-width="1.5" />
+          <path d="M-23 17h9v3h-5v5h-3v8h-3v8h-4v-7h2v-9h3z" fill="#326948" />
+          <path d="M-22 18h6v2h-5v4h-3v-3h2zM-28 34h2v7h-2z" fill="#63955b" />
+          <path d="M11 14h7v3h4v6h4v6h5v5h4v7h-6v-3h-7v-4h-6v-7h-4z" fill="#386f47" />
+          <path d="M15 16h4v3h3v5h4v6h5v5h3v5h-3v-3h-5v-5h-4v-5h-4v-5h-3z" fill="#76ab65" />
+          <path d="M19 24h2v6h4v4h4v3h-3v-2h-5v-4h-2z" fill="#18422f" />
+          <path d="M-19 27h3v6h-3v5h-3v-7h3z" fill="#1d4832" />
+        </g>
+
+        <!-- Boots and articulated greaves. -->
+        <path d="M-13 30h10v6h-2v7h-3v3h-10v-4h4v-6h1zM4 30h9v7h2v6h5v4H9v-3H6v-6H4z" fill="#132627" stroke="#101b1a" stroke-width="1" />
+        <path d="M-13 33h8v4h-2v6h-3v2h-7v-2h4v-6h1zM6 33h6v5h2v6h5v2h-9v-3H8v-5H6z" fill="#708987" />
+        <path d="M-12 34h5v3h-2v5h-2v2h-4v-1h3v-5h1zM7 34h4v6h2v4h3v1h-5v-3H9v-5H7z" fill="#c0d2c8" />
+        <path d="M-12 39h3v1h-3zM9 39h4v1H9z" fill="#3f5658" />
+
+        <!-- Tunic folds, gold fastenings, and belt. -->
+        <path d="M-12 14h21v2h4v5h-2v7h4v6H7v1H1v-2h-9v2h-8v-4h3v-9h-2v-5h3z" fill="#234f33" stroke="#132b20" stroke-width="1.2" />
+        <path d="M-8 17h15v3h3v5H6v2H-7v-4h-3v-4h2z" fill="#47844a" />
+        <path d="M-4 20h9v2H3v2h-8v-2h1zM-10 30h14v1h4v2h-6v-1H-9v1h-4v-2h3z" fill="#77a95c" />
+        <path d="M-12 27h24v4h-24z" fill="#26352b" />
+        <path d="M-3 26h7v6h-7z" fill="#bf914c" />
+        <path d="M-2 27h5v4h-5z" fill="#f5c673" />
+        <path d="M-1 28h3v2h-3z" fill="#26352b" />
+        <path d="M-13 16h5v4h-5zM7 16h5v4H7z" fill="#e0ab5a" />
+        <path d="M-12 16h3v1h-3zM8 16h3v1H8z" fill="#fff0af" />
+
+        <!-- Hood and steel mask. -->
+        <path d="M-6 0h11v2h4v4h3v5h2v6H9v2h-20v-3h-4v-5h2V7h3V3h4z" fill="#153a29" stroke="#0e2019" stroke-width="1.3" />
+        <path d="M-6 1h10v2h4v4h3v5h2v3h-3v-4H8V7H5V4H-6v2h-3v4h-2v5h-3v-4h2V7h3V4h3z" fill="#72ac65" />
+        <path d="M-6 4h10v2h3v3h2v6H7v3H-7v-2h-3V9h2V6h2z" fill="#10231e" />
+        <path d="M-5 5h9v2h3v3h1v5H6v3H-5v-2h-2v-2h-2v-4h2V7h2z" fill="#a5bcb7" />
+        <path d="M-5 6h9v2h2v2H-6V8h1zM-6 12h2v3h2v2h-3v-2h-1zM4 13h3v2H5v2H3v-2h1z" fill="#d7e4d7" />
+        <path d="M-7 9h5v1h1v2h-6zM2 10h1V9h4v3H2zM-1 11h2v3h-2zM-4 15h8v2h-8z" fill="#233638" />
+        <path class="doom-eyes" d="M-6 10h3v1h-3zM3 10h3v1H3z" fill="#e6ffe0" />
+        <path d="M-3 15h1v1h-1zM-1 15h1v1h-1zM1 15h1v1H1zM3 15h1v1H3z" fill="#9bb0a9" />
+
+        <!-- Foreshortened left gauntlet and open right hand. -->
+        <path d="M-17 15h5v3h2v6h-5v3h-8v-3h-3v-6h3v-3h3v-2h3z" fill="#234141" stroke="#10201f" stroke-width="1" />
+        <path d="M-21 15h8v2h2v5h-5v2h-7v-3h-2v-3h4z" fill="#a8c0bb" />
+        <path d="M-23 17h10v2h-10zM-19 20h5v1h-5z" fill="#e0eae0" />
+        <path d="M-21 17h1v3h-1zM-18 17h1v3h-1zM-15 17h1v3h-1zM-22 22h6v1h-6z" fill="#577477" />
+        <path d="M12 20h4v3h4v3h3v-2h3v-4h2v5h3v-2h2v3h-2v2h-3v2h-5v2h-3v-2h-4v-3h-4z" fill="#354e50" stroke="#122420" stroke-width="1" />
+        <path d="M13 22h4v3h4v2h3v-2h3v-4h1v5h3v-2h1v2h-3v3h-6v2h-2v-2h-4v-3h-4z" fill="#a0bcb4" />
+        <path d="M15 23h2v2h3v1h-4v-2h-1zM26 26h3v1h-3zM23 28h4v1h-4z" fill="#e4f0df" />
+
+        <!-- Sorcery lights the armor and follows the palm. -->
         <g class="doom-magic">
-          <path d="M-24 12h4v-4h2v4h4v2h-4v4h-2v-4h-4zM14 12h4v-4h2v4h4v2h-4v4h-2v-4h-4z" fill="#91ef9b" />
-          <path d="M-20 12h2v2h-2zM18 12h2v2h-2z" fill="#e2ffd2" />
+          <path d="M30 12h3v-4h2v4h4v2h-4v4h-2v-4h-3z" fill="#9afb91" />
+          <path d="M33 12h2v2h-2zM38 7h2v2h-2zM28 5h2v2h-2zM38 18h2v2h-2z" fill="#d1ffc0" />
+          <path d="M-28 14h3v-3h2v3h3v2h-3v3h-2v-3h-3z" fill="#95eaa0" />
         </g>
       </g>
     </g>
@@ -248,6 +366,11 @@
     <!-- 5. THOR -->
     <g id="thor" transform="translate(560 121) scale(1.58)">
       <g class="thor-hover pixel">
+        <g class="thor-strike combat-fx">
+          <path d="M13 2h8v9h7v10h8v10h-5v10h9v11h8v10h-7v-7h-8V44h-9V29h5v-4h-8V16h-8z" fill="#6597ff" />
+          <path d="M17 5h2v9h7v9h7v10h-4v7h2v2h-4V31h4v-7h-7v-9h-7z" fill="#e3f6ff" />
+          <path d="M42 59h3v4h5v3h-5v4h-3v-4h-5v-3h5zM33 61h2v3h-2zM52 55h3v3h-3z" fill="#9cdbff" />
+        </g>
         <path d="M-14 34h7v2h-7zM-8 41h4v2h-4zM8 39h5v2H8z" fill="#7795af" opacity=".55" />
         <g class="thor-zap">
           <path d="M14 -34h9v4h-5v6h-5v6h7v4h-5v5h-3v6H9v-9h4v-4H7v-5h4v-6h3z" fill="#93c8f5" />
@@ -275,23 +398,29 @@
     <!-- 6. LOKI -->
     <g id="loki" transform="translate(742 169) scale(1.65)">
       <path d="M-23 4h3V0h3v4h4v3h-4v4h-3V7h-3zM29 5h3V1h3v4h4v3h-4v4h-3V8h-3z" fill="#bce48f" class="loki-spark pixel" />
+      <g class="loki-decoy combat-fx pixel">
+        <use href="#loki-sprite" x="-15" />
+        <path d="M-29 2h4v2h-4zM-31 11h6v2h-6zM-28 21h5v2h-5zM-27 26h4v2h-4z" fill="#b6f78f" />
+      </g>
       <g class="loki-phase pixel">
-        <rect x="-9" y="-9" width="3" height="9" fill="#C4A24E" />
-        <rect x="-6" y="-9" width="3" height="3" fill="#C4A24E" />
-        <rect x="6" y="-9" width="3" height="9" fill="#C4A24E" />
-        <rect x="3" y="-9" width="3" height="3" fill="#C4A24E" />
-        <rect x="-6" y="0" width="12" height="3" fill="#C4A24E" />
-        <rect x="-5" y="3" width="10" height="6" fill="#D9B69E" />
-        <rect x="-7" y="3" width="2" height="6" fill="#1D1A18" />
-        <rect x="5" y="3" width="2" height="6" fill="#1D1A18" />
-        <rect x="-11" y="9" width="22" height="20" fill="#2F5941" />
-        <rect x="-6" y="9" width="12" height="15" fill="#1F2A24" />
-        <rect x="-4" y="11" width="8" height="2" fill="#C4A24E" />
-        <rect x="-2" y="13" width="4" height="6" fill="#C4A24E" />
-        <rect x="-14" y="3" width="2" height="24" fill="#C4A24E" />
-        <rect x="-15" y="0" width="4" height="4" fill="#72B07D" />
-        <rect x="-5" y="24" width="4" height="6" fill="#1D1A18" />
-        <rect x="1" y="24" width="4" height="6" fill="#1D1A18" />
+        <g id="loki-sprite">
+          <rect x="-9" y="-9" width="3" height="9" fill="#C4A24E" />
+          <rect x="-6" y="-9" width="3" height="3" fill="#C4A24E" />
+          <rect x="6" y="-9" width="3" height="9" fill="#C4A24E" />
+          <rect x="3" y="-9" width="3" height="3" fill="#C4A24E" />
+          <rect x="-6" y="0" width="12" height="3" fill="#C4A24E" />
+          <rect x="-5" y="3" width="10" height="6" fill="#D9B69E" />
+          <rect x="-7" y="3" width="2" height="6" fill="#1D1A18" />
+          <rect x="5" y="3" width="2" height="6" fill="#1D1A18" />
+          <rect x="-11" y="9" width="22" height="20" fill="#2F5941" />
+          <rect x="-6" y="9" width="12" height="15" fill="#1F2A24" />
+          <rect x="-4" y="11" width="8" height="2" fill="#C4A24E" />
+          <rect x="-2" y="13" width="4" height="6" fill="#C4A24E" />
+          <rect x="-14" y="3" width="2" height="24" fill="#C4A24E" />
+          <rect x="-15" y="0" width="4" height="4" fill="#72B07D" />
+          <rect x="-5" y="24" width="4" height="6" fill="#1D1A18" />
+          <rect x="1" y="24" width="4" height="6" fill="#1D1A18" />
+        </g>
       </g>
     </g>
 
@@ -310,15 +439,22 @@
         <rect x="1" y="-11" width="5" height="6" fill="#3B5878" />
         <rect x="-6" y="-5" width="5" height="5" fill="#8E3631" />
         <rect x="1" y="-5" width="5" height="5" fill="#8E3631" />
-        <rect x="5" y="-23" width="12" height="12" fill="#A33D36" />
-        <rect x="7" y="-21" width="8" height="8" fill="#EDE4DA" />
-        <rect x="9" y="-19" width="4" height="4" fill="#3B5878" />
-        <rect x="10" y="-18" width="2" height="2" fill="#EDE4DA" />
+        <g class="shield-throw">
+          <path d="M5-23h12v12H5z" fill="#e26257" />
+          <path d="M7-21h8v8H7z" fill="#f3e7d5" />
+          <path d="M9-19h4v4H9z" fill="#3b5878" />
+          <path d="M10-18h2v2h-2z" fill="#eaeef4" />
+        </g>
       </g>
     </g>
 
     <!-- 8. BLACK PANTHER -->
     <g id="black-panther" transform="translate(518 222) scale(1.42)">
+      <g class="claw-trail combat-fx pixel">
+        <path d="M0-16h7l18-13h5L11-14H0zM4-11h7l18-13h5L15-9H4zM9-6h7l18-13h5L20-4H9z" fill="#9066dc" />
+        <path d="M8-16l17-13h2L10-16zM13-11l17-13h2L15-11zM18-6l17-13h2L20-6z" fill="#e1cbff" />
+        <path d="M34-32h3v3h-3zM43-19h2v2h-2z" fill="#b9a2ff" />
+      </g>
       <g class="panther-prowl pixel">
         <rect x="-6" y="-29" width="3" height="3" fill="#393142" />
         <rect x="3" y="-29" width="3" height="3" fill="#393142" />
@@ -339,6 +475,11 @@
 
     <!-- 9. HULK -->
     <g id="hulk" transform="translate(654 222) scale(1.55)">
+      <g class="hulk-shockwave combat-fx pixel">
+        <path d="M-13-2h26v2h12v4h9v4h-9V6H-25v2h-9V4h9V0h12z" fill="#a6e083" />
+        <path d="M-33 9h-7v3h-10v2h11v-3h6zM33 9h7v3h10v2H39v-3h-6zM-10 6h3v4h5v3H3v3h-2v-2h-5v-3h-6z" fill="#5f985e" />
+        <path d="M-35-4h4v3h-4zM27-9h3v4h-3zM38 0h3v3h-3z" fill="#dbe9a0" />
+      </g>
       <g class="hulk-dust pixel">
         <rect x="-24" y="-3" width="6" height="3" fill="#7E7268" />
         <rect x="18" y="-3" width="6" height="3" fill="#7E7268" />

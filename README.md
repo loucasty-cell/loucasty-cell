@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/doomsday-stage-still.png" />
-    <img src="./assets/doomsday-stage.svg" width="840" height="276" alt="Doomsday Sector 616 in pixel art, with Doctor Doom floating in a green portal surrounded by Marvel characters." />
+    <img src="./assets/doomsday-stage.svg" width="840" height="276" alt="Doomsday Sector 616 in pixel art, with Doctor Doom in a green portal and Marvel heroes trading lightning, web shots, and shockwaves." />
   </picture>
 </div>
 
