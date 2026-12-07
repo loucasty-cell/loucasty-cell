@@ -1,0 +1,504 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 406" width="840" height="406" role="img" aria-labelledby="flight-title flight-desc">
+  <title id="flight-title">Spider-Man, Thor, Iron Man, and Deadpool</title>
+  <desc id="flight-desc">Iron Spider swings over a city on a white web. Thor flies through a storm with his cape and hammer raised. Tony Stark stands on a launch pad as boots, chest armor, gauntlets, and a helmet assemble around him before blue thrusters lift him into flight. Deadpool alternates two cartoon muzzle flashes in an alley, with pixel sparks and drifting smoke.</desc>
+  <defs>
+    <linearGradient id="city-sky" x2="0" y2="1">
+      <stop stop-color="#171b30" />
+      <stop offset="1" stop-color="#32273e" />
+    </linearGradient>
+    <linearGradient id="storm-sky" x2="0" y2="1">
+      <stop stop-color="#161d35" />
+      <stop offset="1" stop-color="#2a4057" />
+    </linearGradient>
+    <linearGradient id="hangar" x2="0" y2="1">
+      <stop stop-color="#142728" />
+      <stop offset="1" stop-color="#263639" />
+    </linearGradient>
+    <radialGradient id="ion-glow">
+      <stop stop-color="#78eaff" stop-opacity=".37" />
+      <stop offset="1" stop-color="#78eaff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="alley" x2="0" y2="1">
+      <stop stop-color="#2d2235" />
+      <stop offset="1" stop-color="#463041" />
+    </linearGradient>
+    <clipPath id="flight-panel"><rect x="1" y="1" width="414" height="195" rx="11" /></clipPath>
+    <clipPath id="flight-art"><path d="M1 42h414v154H1z" /></clipPath>
+    <pattern id="flight-scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 3h4v1H0z" fill="#080d16" opacity=".11" />
+    </pattern>
+    <style>
+      .pixel { shape-rendering: crispEdges; }
+      .panel-name { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+      .web-pivot { transform: rotate(16deg); }
+      .thor-flight { transform: translate(7px, -15px) rotate(-10deg); }
+      .tony-flight { transform: translate(6px, -16px) rotate(12deg); }
+      .web-release, .thunder, .armor-lock, .flight-lines { opacity: 0; }
+      .exhaust { opacity: .88; }
+      .deadpool-muzzle, .deadpool-smoke { opacity: 0; }
+      @media (prefers-reduced-motion: no-preference) {
+        .web-pivot { animation: web-swing 5.8s ease-in-out infinite; }
+        .swing-reach { animation: swing-reach 5.8s steps(9, end) infinite; }
+        .swing-line { animation: swing-line 5.8s steps(9, end) infinite; }
+        .spider-arms { animation: spider-arms 5.8s steps(9, end) infinite; }
+        .web-release { animation: web-release 5.8s steps(8, end) infinite; }
+        .storm-clouds { animation: storm-clouds 12s linear infinite alternate; }
+        .thor-flight { animation: thor-flight 8.8s ease-in-out infinite; }
+        .thor-cape { transform-origin: 3px 4px; animation: thor-cape 1.35s steps(6, end) infinite; }
+        .thor-hammer { transform-origin: 13px -2px; animation: thor-hammer 8.8s steps(9, end) infinite; }
+        .thunder { animation: thunder 8.8s steps(6, end) infinite; }
+        .flight-wake { animation: flight-wake 8.8s steps(8, end) infinite; }
+        .tony-flight { animation: tony-flight 10s ease-in-out infinite; }
+        .armor-boots { animation: armor-boots 10s steps(8, end) infinite; }
+        .armor-chest { animation: armor-chest 10s steps(9, end) infinite; }
+        .armor-left { animation: armor-left 10s steps(8, end) infinite; }
+        .armor-right { animation: armor-right 10s steps(8, end) infinite; }
+        .armor-helmet { animation: armor-helmet 10s steps(9, end) infinite; }
+        .armor-lock { animation: armor-lock 10s steps(10, end) infinite; }
+        .arc-reactor { animation: arc-reactor 10s steps(8, end) infinite; }
+        .exhaust { animation: exhaust 10s steps(12, end) infinite; }
+        .flame { transform-origin: 0 22px; animation: flame .52s steps(4, end) infinite; }
+        .flight-lines { animation: flight-lines 10s steps(12, end) infinite; }
+        .deadpool-step { animation: deadpool-step 7.8s steps(7, end) infinite; }
+        .deadpool-arm { animation: deadpool-arm 7.8s steps(7, end) infinite; }
+        .deadpool-muzzle { animation: deadpool-muzzle 7.8s steps(4, end) infinite; }
+        .deadpool-smoke { animation: deadpool-smoke 7.8s steps(8, end) infinite; }
+        .deadpool-arm.second, .deadpool-muzzle.second, .deadpool-smoke.second { animation-delay: -4.7s; }
+      }
+
+      @keyframes web-swing {
+        0%, 100% { transform: rotate(41deg); }
+        47% { transform: rotate(-42deg); }
+        56% { transform: rotate(-38deg); }
+      }
+      @keyframes swing-reach {
+        0%, 48%, 100% { transform: translateY(-9px); }
+        23%, 74% { transform: translateY(5px); }
+      }
+      @keyframes swing-line {
+        0%, 48%, 100% { transform: scaleY(.86); }
+        23%, 74% { transform: scaleY(1.078); }
+      }
+      @keyframes spider-arms {
+        0%, 100% { transform: rotate(-17deg) scaleX(.76); }
+        24%, 71% { transform: rotate(12deg) scaleX(1.08); }
+        49% { transform: rotate(-8deg) scaleX(.86); }
+      }
+      @keyframes web-release {
+        0%, 28% { opacity: 0; transform: scale(.2); }
+        35% { opacity: .95; transform: scale(.65); }
+        44% { opacity: .8; transform: scale(1); }
+        54%, 100% { opacity: 0; transform: scale(1.3); }
+      }
+      @keyframes storm-clouds { to { transform: translateX(-32px); } }
+      @keyframes thor-flight {
+        0%, 100% { transform: translate(-53px, 21px) rotate(-15deg); }
+        26% { transform: translate(-9px, -9px) rotate(-22deg); }
+        45% { transform: translate(35px, -30px) rotate(-11deg); }
+        62% { transform: translate(55px, -4px) rotate(6deg); }
+        77% { transform: translate(16px, 15px) rotate(13deg); }
+      }
+      @keyframes thor-cape { 50% { transform: skewY(-8deg) scaleX(1.13); } }
+      @keyframes thor-hammer {
+        0%, 19%, 68%, 100% { transform: rotate(0deg); }
+        38%, 49% { transform: rotate(-19deg) translateY(-2px); }
+      }
+      @keyframes thunder {
+        0%, 30%, 65%, 100% { opacity: 0; }
+        36% { opacity: .73; }
+        44% { opacity: .95; }
+        53% { opacity: .5; }
+      }
+      @keyframes flight-wake {
+        0%, 100% { opacity: .25; transform: translate(6px, -2px); }
+        34% { opacity: .85; transform: translate(-4px, 3px); }
+        59% { opacity: .48; transform: translate(-11px, 9px); }
+      }
+      @keyframes tony-flight {
+        0%, 58% { opacity: 1; transform: translate(0, 0); }
+        65% { opacity: 1; transform: translate(-2px, -10px) rotate(10deg); }
+        76% { opacity: 1; transform: translate(30px, -24px) rotate(24deg); }
+        88% { opacity: 1; transform: translate(99px, -49px) rotate(34deg); }
+        94% { opacity: 0; transform: translate(142px, -72px) rotate(35deg); }
+        97% { opacity: 0; transform: translate(0, 0); }
+        100% { opacity: 1; transform: translate(0, 0); }
+      }
+      @keyframes armor-boots {
+        0%, 9% { opacity: 0; transform: translateY(14px); }
+        13% { opacity: .95; transform: translateY(13px); }
+        22%, 94% { opacity: 1; transform: translateY(0); }
+        97%, 100% { opacity: 0; }
+      }
+      @keyframes armor-chest {
+        0%, 18% { opacity: 0; transform: translate(-36px, -5px); }
+        23% { opacity: .9; transform: translate(-30px, -5px) rotate(-18deg); }
+        34%, 94% { opacity: 1; transform: translate(0, 0); }
+        97%, 100% { opacity: 0; }
+      }
+      @keyframes armor-left {
+        0%, 29% { opacity: 0; transform: translate(-37px, -6px); }
+        35% { opacity: .9; transform: translate(-24px, -5px); }
+        45%, 94% { opacity: 1; transform: translate(0, 0); }
+        97%, 100% { opacity: 0; }
+      }
+      @keyframes armor-right {
+        0%, 30% { opacity: 0; transform: translate(37px, -4px); }
+        35% { opacity: .9; transform: translate(27px, -4px); }
+        47%, 94% { opacity: 1; transform: translate(0, 0); }
+        97%, 100% { opacity: 0; }
+      }
+      @keyframes armor-helmet {
+        0%, 42% { opacity: 0; transform: translateY(-26px); }
+        48% { opacity: .92; transform: translateY(-20px); }
+        58%, 94% { opacity: 1; transform: translateY(0); }
+        97%, 100% { opacity: 0; }
+      }
+      @keyframes armor-lock {
+        0%, 15%, 52% { opacity: 0; }
+        22%, 34%, 46% { opacity: .75; }
+        28%, 39% { opacity: .08; }
+        59% { opacity: .86; }
+        66%, 100% { opacity: 0; }
+      }
+      @keyframes arc-reactor {
+        0%, 34% { opacity: .3; }
+        58% { opacity: 1; }
+        69% { opacity: .74; }
+        84% { opacity: .95; }
+        100% { opacity: .3; }
+      }
+      @keyframes exhaust {
+        0%, 59%, 96%, 100% { opacity: 0; }
+        64% { opacity: .82; }
+        75%, 88% { opacity: 1; }
+      }
+      @keyframes flame { 50% { transform: scaleY(.66); } }
+      @keyframes flight-lines {
+        0%, 65% { opacity: 0; transform: translateX(10px); }
+        76% { opacity: .62; }
+        87% { opacity: .82; transform: translateX(-13px); }
+        97%, 100% { opacity: 0; transform: translateX(-30px); }
+      }
+      @keyframes deadpool-step {
+        0%, 15%, 48%, 100% { transform: translateX(0); }
+        28% { transform: translateX(-5px) scaleY(.92); }
+        34% { transform: translateY(-2px) rotate(-4deg); }
+        63% { transform: translateX(5px) scaleY(.92); }
+        73% { transform: translateY(-2px) rotate(4deg); }
+      }
+      @keyframes deadpool-arm {
+        0%, 19%, 47%, 100% { transform: rotate(22deg); }
+        29% { transform: rotate(-3deg); }
+        33% { transform: translate(-2px, -1px) rotate(-15deg); }
+        39% { transform: rotate(2deg); }
+      }
+      @keyframes deadpool-muzzle {
+        0%, 29% { opacity: 0; transform: scale(.2); }
+        31% { opacity: .98; transform: scale(.85); }
+        34% { opacity: .7; transform: scale(1); }
+        36%, 100% { opacity: 0; transform: scale(1.12); }
+      }
+      @keyframes deadpool-smoke {
+        0%, 32% { opacity: 0; transform: translate(0, 1px) scale(.52); }
+        39% { opacity: .67; transform: translate(3px, -3px) scale(.85); }
+        49% { opacity: .42; transform: translate(8px, -7px) scale(1.05); }
+        59%, 100% { opacity: 0; transform: translate(13px, -10px) scale(1.18); }
+      }
+    </style>
+    <g id="flight-spider-waldo">
+      <path d="M0-3h-4v-4h-5v-6h-5v-5h-6v4h-3v-6h4v-2h3v2h5v5h5v5h5v4h3zM1 3h-4v4h-6v4h-4v5h-6v3h-5v-5h4v-4h5V6h6V2h4v-2h6z" fill="#232638" stroke="#191b2a" stroke-width="1.1" />
+      <path d="M-1-4h-3v-4h-5v-6h-5v-5h-5v-1h4v1h3v4h5v6h4v4h2zM-2 2h-4v3h-5v4h-5v4h-5v4h-3v-2h3v-4h4V7h5V4h5V1h5z" fill="#e0b170" />
+      <path d="M-20-19h-3v6h2v-3h1zM-20 14h-4v5h3v-3h1z" fill="#ca5050" />
+      <path d="M-16-20h3v3h-3zM-12 8h3v2h-3z" fill="#f5d69d" />
+    </g>
+    <g id="flight-spider-suit">
+      <!-- Raised grip and reaching web hand. -->
+      <path d="M-7 17h-5v-5h2V8h4V3h3V0h6v5H0v4h-4v5h-2v4zM7 16h6v4h4v2h5v4h-7v-2H9v-3H7z" fill="#8c313c" stroke="#2a212c" stroke-width="1" />
+      <path d="M-10 12h3V8h3V4h3V1h3v3H0v4h-4v5h-2v3h-3zM11 18h2v4h5v1h3v2h-6v-2h-4z" fill="#e26a57" />
+      <path d="M-9 12h4v2h-4zM13 21h4v2h-4z" fill="#eaba78" />
+
+      <!-- Segmented boots, chest armor, and the gold spider mark. -->
+      <path d="M-7 24H7v4h2v5h3v5h-7v-3H2v-5h-4v4h-3v4h-7v-5h3v-5h2z" fill="#20334e" stroke="#1b2233" stroke-width="1.1" />
+      <path d="M-11 33h6v2h-2v4h-6v-4h2zM5 33h6v3h3v3H7v-2H5z" fill="#b94348" />
+      <path d="M-11 34h4v1h-4zM7 34h4v1H7z" fill="#e4a367" />
+      <path d="M-7 14H7v2h4v7H8v5H-8v-5h-3v-6h4z" fill="#273d59" stroke="#1b2638" stroke-width="1.1" />
+      <path d="M-6 15H6v3H4v8H-4v-8h-2z" fill="#b74347" />
+      <path d="M-8 16h4v3h2v-2h4v2h2v-3h4v2H5v3H3v2h3v3H4v-2H2v2h-4v-2h-2v2h-2v-3h3v-2h-2v-3h-3z" fill="#efbd77" />
+      <path d="M-1 19h2v5h-2zM-9 18h2v4h-2zM7 18h2v4H7z" fill="#fff0c0" />
+
+      <!-- Red segmented mask and sharply angled lamp-white lenses. -->
+      <path d="M-5 2H5v2h3v8H6v3H-6v-2h-2V5h3z" fill="#a23642" stroke="#3b2431" stroke-width="1.1" />
+      <path d="M-5 3H5v2h2v4H4v3h-8V9h-3V6h2z" fill="#d7584e" />
+      <path d="M-1 3h1v3h1v2h1v3h-1v3H0v-3h-1V8h1V6h-1zM-7 6h3v1h-3zM4 6h3v1H4zM-5 12h3v1h-3zM2 12h3v1H2z" fill="#7c2c42" />
+      <path d="M-7 7h3v1h3v4h-4v-1h-2zM2 8h3V7h2v4H5v1H2z" fill="#2a2739" />
+      <path d="M-6 8h2v1h2v2h-3v-1h-1zM3 9h2V8h1v2H5v1H3z" fill="#eff3f0" />
+      <path d="M-5 9h2v1h-2zM4 9h2v1H4z" fill="#a9d7ec" />
+    </g>
+    <g id="deadpool-prop">
+      <path d="M0-1h8v-2h8v5h-5v3H2v-2H0z" fill="#a34a57" stroke="#261e2d" stroke-width="1.1" />
+      <path d="M4-1h7v-1h3v2h-3v2H4z" fill="#d97771" />
+      <path d="M13-7h11v5h-7v4h-3v-6h-1z" fill="#5a4a5e" stroke="#242030" stroke-width="1" />
+      <path d="M14-6h9v1h-9z" fill="#938096" />
+    </g>
+    <g id="deadpool-smallburst">
+      <path d="M0-1h6v-4h6v-4h3v6h7v2h4v3h-8v3h-5v4h-3V5H6V3H0z" fill="#f49667" />
+      <path d="M0 0h7v-3h5v-3h2v4h5v2h5v1h-7v2h-5v3h-1V3H7V2H0z" fill="#ffdf9d" />
+      <path d="M2 0h9v1H2zM18-9h3v3h-3zM26 4h3v3h-3z" fill="#f9ecd1" />
+    </g>
+    <g id="deadpool-smoke-cloud" fill="#b394a9">
+      <path d="M1-2h6v-3h5v2h4v5h-5v3H5V3H1zM17-9h5v-4h6v3h4v5h-4v3h-5v-3h-6zM31-17h5v3h5v5h-6v-3h-4z" />
+    </g>
+  </defs>
+
+  <!-- Spider-Man: long pendulum arc, a changing web length and a timed web shot. -->
+  <g id="web-swing-panel" clip-path="url(#flight-panel)">
+    <path d="M1 1h414v195H1z" fill="url(#city-sky)" />
+    <g clip-path="url(#flight-art)" class="pixel">
+      <path d="M16 68h3v3h-3zM66 86h2v2h-2zM92 61h3v3h-3zM138 105h3v3h-3zM268 64h2v2h-2zM315 88h3v3h-3zM372 57h3v3h-3zM390 90h2v2h-2z" fill="#b3a6bc" opacity=".65" />
+      <path d="M1 196v-52h23v-29h25v19h22v-17h23v27h21v-34h28v37h30v-17h23v-18h29v22h24v-35h34v16h15v29h21v-21h23v-14h34v24h24v-17h16v80z" fill="#222338" />
+      <path d="M1 196v-46h19v-14h39v17h24v10h26v-19h36v14h31v12h27v-25h34v8h29v16h30v-22h34v13h21v-12h26v-19h38v67z" fill="#181a2a" />
+      <path d="M29 145h5v4h-5zM43 145h5v4h-5zM119 152h4v3h-4zM132 152h4v3h-4zM210 152h4v4h-4zM223 152h4v4h-4zM309 153h5v3h-5zM324 153h5v3h-5zM387 138h5v4h-5zM401 138h5v4h-5z" fill="#b47979" opacity=".73" />
+      <path d="M1 187h43v-7h29v8h65v8H1zM308 196v-6h47v-9h31v-14h29v29z" fill="#101322" />
+
+      <g transform="translate(211 45) scale(1.38)">
+        <g class="web-pivot">
+          <path class="swing-line" d="M-1 0h2v65h-2z" fill="#ebe5e0" opacity=".88" />
+          <g class="swing-reach">
+            <g transform="translate(0 64)">
+              <g transform="translate(-3 24)">
+                <g class="spider-arms"><use href="#flight-spider-waldo" /></g>
+              </g>
+              <g transform="translate(3 24) scale(-1 1)">
+                <g class="spider-arms"><use href="#flight-spider-waldo" /></g>
+              </g>
+              <use href="#flight-spider-suit" />
+              <g transform="translate(21 24)">
+                <g class="web-release">
+                  <path d="M0-1h8v-2h12v-2h11v-2h11v2H31v2H20v2H8v2H0z" fill="#fbebdc" />
+                  <path d="M42-10h3v4h5v2h-5v5h-3v-5h-5v-2h5zM33-11h2v2h-2z" fill="#eeaf85" />
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <path d="M1 1h414v41H1z" fill="#171925" />
+    <path d="M1 41h414v1H1z" fill="#59414f" />
+    <path d="M199 40h24v5h-7v5h-10v-5h-7z" fill="#90696b" />
+    <path d="M209 44h4v4h-4z" fill="#eac1a1" />
+    <path d="M17 14h9v3h4v8h-4v4h-9v-4h-4v-8h4z" fill="#d66761" />
+    <text x="42" y="28" class="panel-name" fill="#fae5dd">SPIDER-MAN</text>
+    <path d="M1 42h414v154H1z" fill="url(#flight-scanlines)" />
+  </g>
+  <rect x="1" y="1" width="414" height="195" rx="11" fill="none" stroke="#55424e" />
+
+  <!-- Thor: a rising flight path, animated cape, hammer windup and restrained thunder. -->
+  <g id="thor-flight-panel" transform="translate(424)" clip-path="url(#flight-panel)">
+    <path d="M1 1h414v195H1z" fill="url(#storm-sky)" />
+    <g clip-path="url(#flight-art)" class="pixel">
+      <path d="M1 196v-43h29v-5h43v-8h38v10h33v-6h34v8h39v-6h43v-11h35v12h28v-7h35v10h35v-7h22v53z" fill="#263649" />
+      <g class="storm-clouds">
+        <path d="M-12 63h35v-9h47v-6h43v9h29v10h38v10H48v-5h-60zM208 67h34v-12h39v-8h45v8h32v9h44v-6h42v9h38v13H208z" fill="#2e3b55" />
+        <path d="M-15 89h35v-8h38v-4h45v8h44v8H62v5H-15zM258 104h48V92h37v-7h36v7h38v9h47v9H258z" fill="#35465f" />
+      </g>
+      <path d="M37 115h18v2H37zM102 133h13v2h-13zM275 91h14v2h-14zM349 107h26v2h-26zM302 150h15v2h-15zM385 134h19v2h-19z" fill="#829dc1" opacity=".48" />
+      <g transform="translate(211 125)">
+        <g class="thor-flight">
+          <g transform="scale(1.6)">
+            <g class="flight-wake" fill="#8fc2fa">
+              <path d="M-64 15h19v2h-19zM-55 21h22v2h-22zM-40 26h14v2h-14zM-60 29h7v2h-7z" />
+            </g>
+            <g class="thunder">
+              <path d="M19-17h8v-8h8v-8h9v-8h8v-8h8v-4h6v7h-8v8h-8v8h-9v8h-8v9H19zM22-14h7v6h10v5h12v5h13v5H48V2H36v-5H26v-6h-4z" fill="#7295e4" />
+              <path d="M22-17h7v-8h8v-8h9v-8h8v-8h8v-2h2v3h-8v8h-8v8h-9v8h-8v8h-9zM28-9h9v5h12v5h12v2H48v-5H36v-5h-8z" fill="#e2f5ff" />
+              <path d="M17-22h4v4h-4zM38-26h3v3h-3zM48-15h3v3h-3zM61-27h3v3h-3zM56 8h4v3h-4z" fill="#a5d5ff" />
+            </g>
+            <g class="thor-cape">
+              <path d="M0-5h14v6H8v7H0v4H-9v5h-12v4h-15v4h-12v-5h9v-4h9v-6h9V4h12V0h9z" fill="#712d3e" stroke="#241e31" stroke-width="1.2" />
+              <path d="M-3 0h12v4H3v4h-9v4h-10v5h-10v4h-11v2h-9v-2h9v-4h9v-5h9V7h8V3h8z" fill="#c75d61" />
+              <path d="M-17 12h7v2h-7zM-30 18h8v2h-8z" fill="#e18b78" />
+            </g>
+            <path d="M-3 7h15v5H7v7H2v5h-8v4h-10v-4h3v-4h7v-5h3zM6 12h7v5h-2v5H7v5h-9v-4h3v-5h5z" fill="#273449" stroke="#1b2236" stroke-width="1" />
+            <path d="M-12 23h7v3h-8zM0 22h7v3h-8z" fill="#7f6559" />
+            <path d="M-5-3h14v2h5v7h-3v8H-5v-2h-4V2h4z" fill="#34415a" stroke="#222939" stroke-width="1.2" />
+            <path d="M-4 0h4v4h-4zM5 0h4v4H5zM-4 7h4v4h-4zM5 7h4v4H5z" fill="#bac7d7" />
+            <path d="M-5-15h10v2h4v8H6v5H-5v-4h-4v-8h4z" fill="#a5afbe" stroke="#263248" stroke-width="1" />
+            <path d="M-13-16h3v3h3v5h-4v-3h-2zM12-16h-3v3H6v5h4v-3h2z" fill="#e5edf0" />
+            <path d="M-6-9h12v5H4v3h-8v-3h-2z" fill="#d6a27e" />
+            <path d="M-5-7h3v1h-3zM2-7h3v1H2z" fill="#272b39" />
+            <path d="M-5-4h10v3H-5z" fill="#dbb16c" />
+            <g class="thor-hammer">
+              <path d="M10-2h6v-5h4v-3h5v5h-3v5h-5v4h-7z" fill="#cea083" stroke="#384454" stroke-width="1" />
+              <path d="M20-16h3v12h-3z" fill="#966a53" />
+              <path d="M15-22h15v3h2v5h-2v2H15v-2h-2v-5h2z" fill="#a7bed8" stroke="#2a3d57" stroke-width="1" />
+              <path d="M16-21h13v3H16zM28-18h3v4h-3z" fill="#e1ecf0" />
+              <path d="M15-16h6v2h-6z" fill="#627690" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <path d="M1 1h414v41H1z" fill="#171e2d" />
+    <path d="M1 41h414v1H1z" fill="#435670" />
+    <path d="M22 13h9v3h-5v5h3v3h-5v5h-5v-4h3v-4h-3v-3h3z" fill="#9acbff" />
+    <text x="42" y="28" class="panel-name" fill="#e0ecfa">THOR</text>
+    <path d="M1 42h414v154H1z" fill="url(#flight-scanlines)" />
+  </g>
+  <rect x="425" y="1" width="414" height="195" rx="11" fill="none" stroke="#3f566d" />
+
+  <!-- Tony Stark: readable hold, successive armor locks, then a powered departure. -->
+  <g id="stark-flight-panel" transform="translate(0 208)" clip-path="url(#flight-panel)">
+    <path d="M1 1h414v195H1z" fill="url(#hangar)" />
+    <g clip-path="url(#flight-art)" class="pixel">
+      <path d="M31 57h65v107H31zM318 57h65v107h-65z" fill="#1e3034" stroke="#385256" stroke-width="2" />
+      <path d="M37 67h54v5H37zM37 80h54v3H37zM323 67h54v5h-54zM323 80h54v3h-54z" fill="#416264" />
+      <path d="M47 98h36v3H47zM47 104h23v2H47zM332 98h36v3h-36zM332 104h23v2h-23z" fill="#6f8e83" />
+      <path d="M138 45h132v113H138z" fill="#172629" stroke="#3b5c5a" stroke-width="2" />
+      <path d="M150 53h109v104H150z" fill="#203b40" />
+      <path d="M150 55h3v91h-3zM256 55h3v91h-3z" fill="#4b786f" />
+      <path d="M1 158h414v38H1z" fill="#18282b" />
+      <path d="M1 174h414M100 159l-52 37m228-37 52 37m-123-37v37" fill="none" stroke="#365155" />
+      <path d="M154 171h102v4h11v7h-11v4H154v-4h-11v-7h11z" fill="#31515b" />
+      <path d="M156 173h99v2h11v2h-12v3h-98v-3h-11v-2h11z" fill="#679a99" />
+      <path d="M145 185h14v3h-14zM253 185h14v3h-14z" fill="#e3bc73" />
+      <ellipse cx="205" cy="174" rx="37" ry="5" fill="#0e1b22" opacity=".7" />
+      <g class="flight-lines" fill="#8dd4d5">
+        <path d="M58 129h92v2H58zM82 141h73v2H82zM195 105h64v2h-64zM236 121h80v2h-80zM290 87h77v2h-77zM323 103h65v2h-65z" />
+      </g>
+      <g transform="translate(205 126)">
+        <g class="tony-flight">
+          <g transform="scale(1.65)">
+            <!-- Plain suit and Tony's face stay visible until covered by the modules. -->
+            <path d="M-8 5H8v6h2v12H3V13h-6v10h-7V11h2z" fill="#283442" stroke="#15212c" stroke-width="1" />
+            <path d="M-10-8h20v3h5v6h3v7h-5V4h-4v7H-9V4h-4v4h-5V1h3v-6h5z" fill="#404752" stroke="#202835" stroke-width="1.1" />
+            <path d="M-16 4h4v4h-1v2h-4zM13 4h4v6h-4z" fill="#cf9577" />
+            <path d="M-6-23H5v2h3v10H6v3H-5v-2h-3v-10h2z" fill="#d69675" stroke="#2e2a37" stroke-width="1" />
+            <path d="M-6-23H5v2h3v4H5v-2h-7v2h-5v4h-2v-7h3z" fill="#392d35" />
+            <path d="M-5-16h3v1h-3zM3-16h3v1H3zM-3-11h2v-1h3v1h2v3h-7z" fill="#58343a" />
+            <path d="M-3-13h2v1h-2zM2-13h3v1H2z" fill="#705047" />
+
+            <g class="exhaust">
+              <ellipse cx="0" cy="25" rx="20" ry="20" fill="url(#ion-glow)" />
+              <g class="flame">
+                <path d="M-9 22h6v9h-2v9h-2v-7h-2zM3 22h6v8H7v10H5v-8H3z" fill="#5899e8" />
+                <path d="M-7 23h3v8h-1v5h-1v-5h-1zM5 23h3v8H7v5H6v-5H5z" fill="#d2f7ff" />
+                <path d="M-12 30h2v3h-2zM9 32h2v4H9zM1 37h2v3H1z" fill="#7ee1fb" />
+              </g>
+            </g>
+            <g class="armor-boots">
+              <path d="M-10 10h7v14h-8v-5h1zM3 10h7v9h1v5H3z" fill="#a13a42" stroke="#492736" stroke-width="1" />
+              <path d="M-9 11h5v4h-5zM4 11h5v4H4z" fill="#e7ae6b" />
+              <path d="M-9 17h4v3h-4zM5 17h4v3H5z" fill="#de5f52" />
+              <path d="M-11 22h7v1h-7zM4 22h7v1H4z" fill="#f8ccb1" />
+            </g>
+            <g class="armor-chest">
+              <path d="M-9-8H9v2h4v7h-3v9H7v3H-7v-3h-3V2h-3v-8h4z" fill="#ab4546" stroke="#542b38" stroke-width="1.2" />
+              <path d="M-9-7h6v3h6v-3h6v3h2v3H7v3H-7v-3h-4v-3h2z" fill="#e3a86b" />
+              <path d="M-8 4h4v2h8V4h4v3H5v4H-5V7h-3z" fill="#e26e59" />
+              <path d="M-3-3h6v1h1v5H3v1h-6V3h-1v-5h1z" fill="#577d8c" />
+            </g>
+            <g class="armor-left">
+              <path d="M-14-6h5v7h-2v5h-2v5h-6V3h2v-5h3z" fill="#ac4548" stroke="#542b38" stroke-width="1" />
+              <path d="M-16-3h4v2h-1v4h-4V1h1zM-18 5h4v3h-4z" fill="#e5a86b" />
+              <path d="M-17 8h3v2h-3z" fill="#d1f1f4" />
+            </g>
+            <g class="armor-right">
+              <path d="M9-6h5v4h3v5h2v8h-6V6h-2V1H9z" fill="#ac4548" stroke="#542b38" stroke-width="1" />
+              <path d="M12-3h4v4h1v2h-4V-1h-1zM14 5h4v3h-4z" fill="#e5a86b" />
+              <path d="M14 8h3v2h-3z" fill="#d1f1f4" />
+            </g>
+            <g class="armor-helmet">
+              <path d="M-6-24H6v2h3v11H7v4H-7v-3h-2v-11h3z" fill="#b03e44" stroke="#592b3b" stroke-width="1" />
+              <path d="M-6-21h4v2h4v-2h4v4h2v4H6v3H3v2h-6v-2h-3v-3h-2v-4h2z" fill="#e5b072" />
+              <path d="M-6-17h5v2h-5zM1-17h5v2H1z" fill="#514050" />
+              <path d="M-5-17h4v1h-4zM2-17h3v1H2z" fill="#e7fbff" />
+              <path d="M-4-12h8v1h-8z" fill="#795452" />
+            </g>
+            <path class="arc-reactor" d="M-2-2h4v1h1v3H2v1h-4V2h-1v-3h1z" fill="#d6fbff" />
+            <g class="armor-lock">
+              <path d="M-13 11h3v3h-3zM11 16h3v3h-3zM-20 3h3v3h-3zM18-6h4v4h-4zM-12-20h3v3h-3zM10-24h3v3h-3zM-1-29h2v3h-2z" fill="#a4ebf2" />
+              <path d="M-21 8h2v2h-2zM20 7h2v2h-2zM-7 12h2v2h-2zM11-16h2v2h-2z" fill="#ffd79b" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <path d="M1 1h414v41H1z" fill="#152627" />
+    <path d="M1 41h414v1H1z" fill="#3f6260" />
+    <path d="M17 14h10v3h4v8h-4v4H17v-4h-4v-8h4z" fill="#5db3b9" />
+    <path d="M18 18h8v6h-8z" fill="#d3f5ec" />
+    <text x="42" y="28" class="panel-name" fill="#e2f2ed">IRON MAN</text>
+    <path d="M1 42h414v154H1z" fill="url(#flight-scanlines)" />
+  </g>
+  <rect x="1" y="209" width="414" height="195" rx="11" fill="none" stroke="#436360" />
+
+  <!-- Deadpool: separated comic bursts with a windup, recoil pose and drifting smoke. -->
+  <g id="deadpool-panel" transform="translate(424 208)" clip-path="url(#flight-panel)">
+    <path d="M1 1h414v195H1z" fill="url(#alley)" />
+    <g clip-path="url(#flight-art)" class="pixel">
+      <path d="M1 53h50v88h39v55H1zM416 52h-61v57h-43v87h104z" fill="#242030" />
+      <path d="M62 98h36v-9h32v36h29v35h94v-28h26v-30h36v66h24v28H62z" fill="#292333" />
+      <path d="M1 53h45v80h34v17h42v46H1zM415 52h-45v61h-35v35h-32v48h112z" fill="#1b1a28" />
+      <path d="M47 74h4v55h-4zM85 120h3v27h-3zM363 76h4v36h-4zM345 114h3v20h-3z" fill="#ae576c" />
+      <path d="M55 79h2v51h-2zM357 76h2v36h-2z" fill="#ed8190" opacity=".48" />
+      <path d="M132 111h4v3h-4zM146 111h4v3h-4zM287 118h5v4h-5zM298 118h5v4h-5zM279 138h4v3h-4z" fill="#8c626d" />
+      <path d="M1 163h414v33H1z" fill="#251f2b" />
+      <path d="M1 172h414M115 163l-54 33m240-33 54 33" fill="none" stroke="#543d4d" />
+      <path d="M29 178h60v2H29zM321 181h54v2h-54z" fill="#94616e" opacity=".65" />
+      <ellipse cx="208" cy="174" rx="42" ry="6" fill="#15141e" />
+      <g transform="translate(207 172) scale(1.92)">
+        <g class="deadpool-step">
+          <!-- Back straps, angular greaves and a balanced low stance. -->
+          <path d="M-15-30h4v6h5v6h-5v-5h-4zM12-32h4v7h-4v7H7v-5h5z" fill="#5c5268" />
+          <path d="M-8-14H8v4h5v5h5v6H6v-5H2v-4h-4v4h-5v5h-12v-5h5v-5h6z" fill="#492d40" stroke="#1c1a27" stroke-width="1.25" />
+          <path d="M-8-12h5v5h-5v4h-7v-2h4v-4h3zM4-12h4v3h4v4h4v2H8v-4H4z" fill="#bd555b" />
+          <path d="M-17-3h7v2h-7zM11-3h6v2h-6z" fill="#6a485c" />
+          <path d="M-6-25H6v3h6v10H8v3H-8v-3h-4v-10h6z" fill="#a74350" stroke="#211d2b" stroke-width="1.1" />
+          <path d="M-10-21h4v4h2v5h-5zM6-21h4v9H4v-5h2zM-8-12H8v3H-8z" fill="#352b3d" />
+          <path d="M-8-11h3v3h-3zM5-11h3v3H5z" fill="#9b7467" />
+          <path d="M-2-12h4v1h1v2H2v1h-4v-1h-1v-2h1z" fill="#d98877" />
+          <path d="M-1-11h2v2h-2z" fill="#3a303b" />
+
+          <!-- The black eye patches and white lenses carry the pose at small scale. -->
+          <path d="M-5-37H5v2h4v11H6v3H-6v-2h-3v-11h4z" fill="#b64b53" stroke="#261b2b" stroke-width="1.25" />
+          <path d="M-5-36H5v2h2v2H2v-1h-6v2h-3v-3h2z" fill="#e77b72" />
+          <path d="M-8-32h4v2h2v5h-3v-1h-3zM4-32h4v6H5v1H2v-5h2z" fill="#2c2636" />
+          <path d="M-7-29h3v1h1v1h-3v-1h-1zM3-28h1v-1h3v1H6v1H3z" fill="#f3eae8" />
+          <path d="M-2-24h4v2h-4z" fill="#d16763" />
+
+          <!-- These abstract prop silhouettes share the same mirrored comic effect. -->
+          <g transform="translate(9 -21)">
+            <g class="deadpool-arm">
+              <use href="#deadpool-prop" />
+              <g transform="translate(24 -4)">
+                <g class="deadpool-muzzle">
+                  <path d="M0-2h5v-4h5v-4h4v5h7v3h7v4h-8v4h-6v5h-4V7H5V4H0z" fill="#e98160" />
+                  <path d="M0-1h6v-3h5v-3h2v4h6v2h6v2h-6v3h-6v3h-2V4H6V2H0z" fill="#ffe0a4" />
+                  <path d="M1 0h10v2H1zM14-2h5v3h-5zM21-10h3v3h-3zM29-3h3v3h-3zM23 9h3v3h-3z" fill="#fff4d1" />
+                </g>
+                <use class="deadpool-smoke" href="#deadpool-smoke-cloud" />
+              </g>
+            </g>
+          </g>
+          <g transform="translate(-9 -20) scale(-1 1)">
+            <g class="deadpool-arm second">
+              <use href="#deadpool-prop" />
+              <g transform="translate(24 -4)">
+                <use class="deadpool-muzzle second" href="#deadpool-smallburst" />
+                <use class="deadpool-smoke second" href="#deadpool-smoke-cloud" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <path d="M1 1h414v41H1z" fill="#281d2a" />
+    <path d="M1 41h414v1H1z" fill="#694252" />
+    <path d="M17 14h10v3h4v8h-4v4H17v-4h-4v-8h4z" fill="#bf6370" />
+    <path d="M15 19h5v4h-5zM24 19h5v4h-5z" fill="#f8d6ce" />
+    <text x="42" y="28" class="panel-name" fill="#f8ddd9">DEADPOOL</text>
+    <path d="M1 42h414v154H1z" fill="url(#flight-scanlines)" />
+  </g>
+  <rect x="425" y="209" width="414" height="195" rx="11" fill="none" stroke="#694552" />
+</svg>

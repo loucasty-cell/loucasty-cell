@@ -24,6 +24,13 @@ Engineering student building **domain-specific interfaces, spatial telemetry das
 | **[Petey Plant](https://github.com/loucasty-cell/PeteyPlant)** | A houseplant companion with Blender-authored 3D plant pals that respond to recorded care observations. |
 | **[CrisisGuardAI](https://github.com/htetshoonlaeaung/CrisisGuardAI)** | A team project exploring AI-assisted triage and decision support for emergency response. |
 
+<div align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/flight-scenes-still.png" />
+    <img src="./assets/flight-scenes.svg" width="840" height="406" alt="Four pixel-art scenes. Spider-Man swings from a web, Thor flies with lightning, Tony Stark suits up as Iron Man and takes off, and Deadpool fires two cartoon bursts with sparks and smoke." />
+  </picture>
+</div>
+
 ## Engineering focus
 
 - **Spatial telemetry and 3D** · MapLibre, deck.gl, Three.js, and React for GIS dashboards, digital twins, and sensor feeds.
