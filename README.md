@@ -1,8 +1,5 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/doomsday-stage-still.png" />
-    <img src="./assets/doomsday-stage.svg" width="840" height="276" alt="Doomsday in pixel art. Doctor Doom casts green lightning, Doctor Strange conjures four copies, and Iron Spider swings above the rooftop battle." />
-  </picture>
+  <img src="./assets/doomsday-stage.svg" width="840" height="276" alt="Doomsday in pixel art. Ghost Rider counters Doctor Doom’s green lightning with a flaming chain as the other Marvel heroes join the rooftop fight." />
 </div>
 
 <!-- DOOMSDAY_STATUS:START -->
@@ -59,7 +56,7 @@ Engineering student building product-ready AI software and full-stack applicatio
 ![Machine learning](./assets/tech/machine-learning.svg) ![PyTorch](./assets/tech/pytorch.svg) ![OpenCV](./assets/tech/opencv.svg)
 
 <div align="center">
-  <img src="./assets/ghost-rider.svg" width="840" height="312" alt="Ghost Rider in pixel art, riding a flaming motorcycle across a midnight skyline as embers drift behind him." />
+  <img src="./assets/ghost-rider.svg" width="840" height="306" alt="Ghost Rider accelerates away on a black chopper, leaving a fire trail that smolders on the road after he disappears." />
 </div>
 
 ## Contribution telemetry
